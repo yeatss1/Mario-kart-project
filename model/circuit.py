@@ -4,10 +4,11 @@ from constants import TILE_SIZE
 
 class Circuit:
 
-    def __init__(self,  grid: list[list[RoadTile]]):
+    def __init__(self,  grid: list[list[RoadTile]], departs =((14, 3), (14, 4))):
         self.grid = grid
         self.rows = len(grid)
         self.cols = len(grid[0]) if grid else 0
+        self.depart = list(departs) # Cases ou les voitures vont spawn quand l'on charge le circuit 
 
     def get_tile(self, col: int, row: int) -> RoadTile | None:
         if 0 <= row < self.rows and 0 <= col < self.cols:
@@ -17,30 +18,6 @@ class Circuit:
     def get_tile_at_pixel(self, px: float, py: float) -> RoadTile | None:
         col = int(px // TILE_SIZE)
         row = int(py // TILE_SIZE)
-        return self.get_tile(col, row)
-
-    def pixel_width(self) -> int:
-        return self.cols * TILE_SIZE
-
-    def pixel_height(self) -> int:
-        return self.rows * TILE_SIZE
-
-
-class Circuit2:
-
-    def __init__(self,  grid: list[list[RoadTile]]):
-        self.grid = grid
-        self.rows = len(grid)
-        self.cols = len(grid[0]) if grid else 0
-
-    def get_tile(self, col: int, row: int) -> RoadTile | None:
-        if 0 <= row < self.rows and 0 <= col < self.cols:
-            return self.grid[row][col]
-        return None
-
-    def get_tile_at_pixel(self, px: float, py: float) -> RoadTile | None:
-        col = int(px // TILE_SIZE*2)
-        row = int(py // TILE_SIZE*2)
         return self.get_tile(col, row)
 
     def pixel_width(self) -> int:
