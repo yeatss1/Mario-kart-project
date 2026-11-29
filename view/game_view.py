@@ -12,6 +12,7 @@ class GameView:
     def __init__(self, screen: pygame.Surface):
         self.screen = screen
         self.font = pygame.font.SysFont("Arial", 24)
+        self.font_petit = pygame.font.SysFont("Arial", 18)
 
     def draw(self, model: GameModel) -> None:
         self.screen.fill(COLOR_BG)
@@ -46,6 +47,8 @@ class GameView:
         cx = WINDOW_WIDTH // 2
         title = self.font.render("Choisissez un circuit", True, COLOR_ACCENT)
         self.screen.blit(title, title.get_rect(center=(cx, 100)))
+        title = self.font_petit.render("Utilisez les fleches directionelles pour choisir une map", True, COLOR_ACCENT)
+        self.screen.blit(title, title.get_rect(center=(cx, 135)))
 
         options = [("CIRCUIT 1", GameState.RACING),
                    ("CIRCUIT 2", GameState.RACING), 
@@ -56,7 +59,7 @@ class GameView:
 
         for i, (label, _) in enumerate(options):
             selected = (i == model.selected)
-            rect = pygame.Rect(x0 + i * (btn_w + gap), 320 - btn_h // 2, btn_w, btn_h)
+            rect = pygame.Rect(x0 + i * (btn_w + gap), 320 - btn_h // 2, btn_w, 250)
 
             pygame.draw.rect(self.screen, COLOR_PANEL, rect, border_radius=8)
             pygame.draw.rect(self.screen,
@@ -69,7 +72,7 @@ class GameView:
 
     def _draw_racing(self, model: GameModel) -> None:
         
-        if model.circuit is None or model.car is None:
+        if model.circuit is None or model.cars is None:
             return
 
         for row_idx, row in enumerate(model.circuit.grid):
@@ -78,5 +81,9 @@ class GameView:
                 self.screen.blit(
                     sprite, (col_idx * TILE_SIZE, row_idx * TILE_SIZE))
 
-        surf, rect = model.car.get_rotated_sprite()
-        self.screen.blit(surf, rect)
+        for car in model.cars:
+            surf, rect = car.get_rotated_car()
+            self.screen.blit(surf, rect)
+
+        # surf, rect = model.car.get_rotated_car()
+        # self.screen.blit(surf, rect)

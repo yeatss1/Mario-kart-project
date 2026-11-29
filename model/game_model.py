@@ -1,15 +1,15 @@
 from constants import GameState, GRID_ROWS, GRID_COLS
 from model.car import Car
-from model.circuit import Circuit, Circuit2
+from model.circuit import Circuit
 from model.road_tile import RoadTile
-from model.levels import ringTerrain, construire_circuit
+from model.levels import ringTerrain, construire_circuit, CIRCUITS
 
 class GameModel:
 
     def __init__(self):
         self.state: str = GameState.MENU
         self.circuit: Circuit | None = None
-        self.car: Car | None = None
+        self.cars : list[Car] | None = None # 2 voitures
 
         self.selected = 0 
 
@@ -20,22 +20,35 @@ class GameModel:
         self.selected = (self.selected - 1) % 3
 
     def load_circuit(self) -> None:
-        grid = [[RoadTile(col=col_idx, row=row_idx)
-                for col_idx in range(GRID_COLS)] for row_idx in range(GRID_ROWS)]
-        self.circuit = Circuit(grid=grid)
-        self.spawn_car()
+        circuit = CIRCUITS[self.selected]
+        self.circuit = construire_circuit(circuit["plan"], circuit["departs"])
+        self.cars = [Car(col, row, color)
+            for (col, row), color in zip(self.circuit.depart, [(255, 0, 0), (0, 120, 255)])]
 
-    def load_circuit_construct(self) -> None:
-        self.circuit = construire_circuit(ringTerrain)
-        self.spawn_car()
+    # def load_circuit_construct(self) -> None:
+    #     self.circuit = construire_circuit(CIRCUITS[self.selected])
+    #     self.cars = [Car(col, row, color)
+    #         for (col, row), color in zip(self.circuit.starts, [(255, 0, 0), (0, 120, 255)])]
+    #     self.spawn_car()
 
     # Fonction depart de la course (ici (7,1) signifie que la voiture va apparaitre en
     # colonne 7 ligne 1 du circuit
-
     def spawn_car(self) -> None:
-        self.car = Car(7, 1)
+        self.car = Car(7, 1, (255,0,0))
 
     def update(self) -> None:
         if self.state != GameState.RACING or self.circuit is None:
             return
-        self.car.update_position()
+        
+        w, h = self.circuit.pixel_width(), self.circuit.pixel_height()
+        for car in self.cars:
+            tile = self.circuit.get_tile_at_pixel(car.x, car.y)
+            car.facteur_max = tile.facteur_max if tile else 1.0
+            car.grip = tile.grip if tile else 1.0
+            if tile.kill == 1 :
+                car.respawn()
+                continue
+            car.update_position()
+            # Si la voiture sort du terrain ça la remet à son point de depart.
+            if not (0 <= car.x < w and 0 <= car.y < h):
+                car.respawn() 

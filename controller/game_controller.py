@@ -6,7 +6,7 @@ from constants import (
 )
 from model.game_model import GameModel
 from view.game_view import GameView
-from controller.input_handler import InputHandler
+from controller.input_handler import InputHandler, P1_INPUTS, P2_INPUTS
 
 
 class GameController:
@@ -17,7 +17,7 @@ class GameController:
         self.clock = pygame.time.Clock()
         self.model = GameModel()
         self.view = GameView(self.screen)
-        self.input_handler = InputHandler()
+        self.input_handlers = [InputHandler(P1_INPUTS), InputHandler(P2_INPUTS)]
         self.running = True
 
     def run(self) -> None:
@@ -59,18 +59,21 @@ class GameController:
         elif key in (pygame.K_LEFT, pygame.K_q): # q ou fleche de gauche
             self.model.select_previous()
         elif key == pygame.K_RETURN: # entrée
-            self.model.load_circuit_construct() # ! J4AI EDIT ICI pour avoir l'anneau
+            self.model.load_circuit() # ! NV EDIT LOAD CIRCUIT A LA PLACE CIRCUIT CONSTRUCT
             self.model.state = GameState.RACING
         elif key == pygame.K_ESCAPE:
-            self.model.state = GameState.MENU # retour au menu d'accueils
+            self.model.state = GameState.MENU # retour au menu d'accueil
 
     def update(self) -> None:
         if self.model.state != GameState.RACING:
             return
 
-        p1_input = self.input_handler.get_inputs()
-        car = self.model.car
-        self.apply_input(car, p1_input)
+        # p1_input = self.input_handler.get_inputs()
+        # car = self.model.car
+        # self.apply_input(car, p1_input)
+        # self.model.update()
+        for car, handler in zip(self.model.cars, self.input_handlers):
+            self.apply_input(car, handler.get_inputs())
         self.model.update()
 
     def apply_input(self, car, player_input) -> None:
