@@ -53,7 +53,7 @@ class GameController:
         elif key == pygame.K_ESCAPE: #Quitte le jeu
             self.quit()
 
-    def handle_menuJeu_key(self, key:int):
+    def handle_menu_jeu_key(self, key:int):
         if key in (pygame.K_RIGHT, pygame.K_d): # d ou fleche de droite
             self.model.select_next()
         elif key in (pygame.K_LEFT, pygame.K_q): # q ou fleche de gauche
