@@ -59,7 +59,7 @@ class GameController:
         elif key in (pygame.K_LEFT, pygame.K_q): # q ou fleche de gauche
             self.model.select_previous()
         elif key == pygame.K_RETURN: # entrée
-            self.model.load_circuit()
+            self.model.load_circuit_construct() # ! J4AI EDIT ICI pour avoir l'anneau
             self.model.state = GameState.RACING
         elif key == pygame.K_ESCAPE:
             self.model.state = GameState.MENU # retour au menu d'accueils

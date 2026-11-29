@@ -2,7 +2,7 @@ from constants import GameState, GRID_ROWS, GRID_COLS
 from model.car import Car
 from model.circuit import Circuit, Circuit2
 from model.road_tile import RoadTile
-
+from model.levels import ringTerrain, construire_circuit
 
 class GameModel:
 
@@ -23,6 +23,10 @@ class GameModel:
         grid = [[RoadTile(col=col_idx, row=row_idx)
                 for col_idx in range(GRID_COLS)] for row_idx in range(GRID_ROWS)]
         self.circuit = Circuit(grid=grid)
+        self.spawn_car()
+
+    def load_circuit_construct(self) -> None:
+        self.circuit = construire_circuit(ringTerrain)
         self.spawn_car()
 
     # Fonction depart de la course (ici (7,1) signifie que la voiture va apparaitre en
