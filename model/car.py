@@ -1,5 +1,6 @@
 import pygame
 import math as m
+import random
 from constants import (
     CAR_ACCELERATION, CAR_BRAKE, CAR_REVERSE_ACCELERATION,
     CAR_MAX_SPEED, CAR_MAX_REVERSE_SPEED,
@@ -22,6 +23,14 @@ class Car:
         self.facteur_max = 1 # Pour les modifications de vitesses selon les blocs
         self.grip = 1 # Adhérence de la voiture, sur glace on mettra 0.3 par exemple
         self.kill = 0 # Si égal à 1, la voiture "meurt", on fait respawn le joueur au point de depart
+<<<<<<< Updated upstream
+=======
+        self.tours = 0 # Compteur de tours
+        self.checkpoints = 0 # Si besoin pour check les checkpoints
+        #self.prev_tile = None # Tile precedente pour verifier qu'on n'augmente pas le nbr de tours ou CP de plus d'un à la fois
+        self.objet = None 
+        self.invulnerable = None
+>>>>>>> Stashed changes
 
     def accelerate(self) -> None:
         """Touche avancer: accélère en marche avant / freine en marche arrière"""
@@ -83,3 +92,6 @@ class Car:
         self.x, self.y = self.spawnX, self.spawnY
         self.speed = 0.0
         self.angle = 0.0
+
+
+    

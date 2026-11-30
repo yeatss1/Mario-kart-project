@@ -1,5 +1,9 @@
 from model.circuit import Circuit
+<<<<<<< Updated upstream
 from model.road_tile import GrassTile, RoadTile, DirtTile,IceTile, LavaTile
+=======
+from model.road_tile import GrassTile, RoadTile, DirtTile,IceTile, LavaTile, StartTile, CPT, BoostTile, ObjetTile
+>>>>>>> Stashed changes
 
 ringTerrain = [
     "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
@@ -20,10 +24,17 @@ ringTerrain = [
     "HHRRRRRHHHHHHHHHHHHHHHHHHRRRRRHH",
     "HHRRRRRRHHHHHHHHHHHHHHHHRRRRRRHH",
     "HHRRRRRRRRHHHHHHHHHHHHRRRRRRRRHH",
+<<<<<<< Updated upstream
     "HHRRRRRRRRRRRRRRRRRRRRRRRRRRRRHH",
     "HHHRRRRRRRRRRRRRRRRRRRRRRRRRRHHH",
     "HHHHHRRRRRRRRRRRRRRRRRRRRRRHHHHH",
     "HHHHHHHHRRRRRRRRRRRRRRRRHHHHHHHH",
+=======
+    "HHRRRRRRRRRRRRRRCRRRRRRRRRRRRRHH",
+    "HHHRRRRRRRRRRRROCORRRRRRRRRRHHH",
+    "HHHHHRRRRRRRRRBBCBBRRRRRRRRHHHHH",
+    "HHHHHHHHRRRRRRBBCBBRRRRRHHHHHHHH",
+>>>>>>> Stashed changes
     "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
     "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
 ]
@@ -88,8 +99,17 @@ terrains = {
     "H": GrassTile,
     "D" : DirtTile,
     "I" : IceTile,
+<<<<<<< Updated upstream
     "L" : LavaTile
 }
+=======
+    "L" : LavaTile,
+    "S" : StartTile,
+    "C" : CPT,
+    "B" : BoostTile,
+    "O" : ObjetTile
+ }
+>>>>>>> Stashed changes
 
 def construire_circuit(circuit: list[str], departs) -> Circuit:
     grille = []

@@ -43,4 +43,30 @@ class IceTile(RoadTile):
 class LavaTile(RoadTile):
 
     color = (228, 34, 23)
+<<<<<<< Updated upstream
     kill = 1
+=======
+    kill = 1
+
+class StartTile(RoadTile):
+    color = (255, 255, 0) # Jaune
+
+class CPT(RoadTile): #Checkpoint Tile 
+
+    color = (255,182,193) # Rose clair 
+
+class BoostTile(RoadTile):
+
+    color = (255,92,0) # Neon Orange
+    facteur_max = 1.75 # Boost de vitesse 
+
+class ObjetTile(RoadTile):
+
+    color = (57, 255, 20) # Vert electrique pour les blocs d'objet
+    objet = True 
+
+class BananaTile(RoadTile):
+
+    color = (255, 255, 50) # Jaune façon faut que je reverifie
+    facteur_max = 0.3 # Slow
+>>>>>>> Stashed changes

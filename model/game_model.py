@@ -1,8 +1,14 @@
 from constants import GameState, GRID_ROWS, GRID_COLS
-from model.car import Car
+from model.car import Car # drop_objet
 from model.circuit import Circuit
+<<<<<<< Updated upstream
 from model.road_tile import RoadTile
+=======
+from model.road_tile import RoadTile, StartTile, CPT, ObjetTile
+>>>>>>> Stashed changes
 from model.levels import ringTerrain, construire_circuit, CIRCUITS
+import random
+from road_tile import BananaTile
 
 class GameModel:
 
@@ -45,10 +51,73 @@ class GameModel:
             tile = self.circuit.get_tile_at_pixel(car.x, car.y)
             car.facteur_max = tile.facteur_max if tile else 1.0
             car.grip = tile.grip if tile else 1.0
-            if tile.kill == 1 :
+            if tile.kill == 1:
                 car.respawn()
                 continue
             car.update_position()
             # Si la voiture sort du terrain ça la remet à son point de depart.
             if not (0 <= car.x < w and 0 <= car.y < h):
                 car.respawn() 
+<<<<<<< Updated upstream
+=======
+            # Verification de case
+
+            new_tile = self.circuit.get_tile_at_pixel(car.x, car.y)
+            if new_tile is None: # Voiture hors circuit
+                car.respawn()
+                continue
+            if new_tile is not tile:
+                self.on_enter(car, new_tile, tile)
+                # car.prev_tile = new_tile
+            
+            # if car.objet != None :
+            #     if 
+
+    def on_enter(self, car, new_tile, tile): 
+        if isinstance(new_tile, CPT) and not isinstance(tile, CPT): # à verifier prcq mon pc avait des ptits lag avec cette methode 
+            car.checkpoints+=1 
+            print(f"Voiture {car.color} a passer un CP ! Total CP : {car.checkpoints}")
+
+        if isinstance(new_tile, StartTile) and not isinstance(tile, StartTile) and ((car.checkpoints%3 == 0)&(car.checkpoints != 0)):
+            car.tours += 1
+            car.checkpoints = 0 # Pour empecher que l'on fasse un tour puis des aller retour sur la ligne d'arrivé 
+            print(f"Voiture {car.color} a fait un tour ! Total tours : {car.tours}")
+            if car.tours >= self.circuit.tours:
+                self.winner = car
+                self.state = GameState.WIN
+                return # On finit l'update direct
+
+        if isinstance(new_tile, ObjetTile) and not isinstance(tile, ObjetTile) and car.objet is None:
+            car.objet = drop_objet()
+            
+# Dico des différents objets selon leurs rareté /////// A VOIR SI ON METS CE DICO DANS CONSTANTS.PY
+LISTES_OBJETS = {"Commun":["Boost", "Banane"],
+                    "Rare": ["Bombe"],
+                    "Epique": ["Etoile"], 
+                    "Legendaire": ["Carapace bleue"],}
+# Proba de drop des objets selon leur rareté
+PROBAS_RARETE = {"Commun": 60, "Rare": 20, "Epique": 15, "Legendaire": 5} 
+
+def drop_objet(self):
+    rarete = random.choices(list(PROBAS_RARETE),list(PROBAS_RARETE.values()))[0]    
+    nom = random.choice(self.LISTES_OBJETS[rarete]) # Recupere un objet random dans cette rarete
+
+    return nom 
+
+def use_object(self, car):
+    if car.objet is None:
+        return
+    if car.objet == "Boost":
+        car.facteur_max = 1.5    
+    if car.objet == "Banane" : 
+        pos = (self.x, self.y) 
+        tile = self.circuit.get_tile_at_pixel(car.x, car.y)
+        # self.circuit.
+    # if car.objet == "Etoile" : 
+    #     car.invulnerable = True
+    # if car.objet == "Carapace bleue" : 
+
+    # if car.objet == "Bombe" : 
+
+    car.objet = None
+>>>>>>> Stashed changes

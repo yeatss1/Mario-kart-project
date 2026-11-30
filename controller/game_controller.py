@@ -40,11 +40,25 @@ class GameController:
 
         if state == GameState.MENU:
             self.handle_menu_key(key)
+            
         elif state == GameState.MENU_JEU:
             self.handle_menu_jeu_key(key)
+
         elif state == GameState.RACING:
             if key == pygame.K_ESCAPE:
                 self.model.state = GameState.MENU_JEU  
+<<<<<<< Updated upstream
+=======
+            elif key == pygame.K_RCTRL:
+                self.model.use_object(self.model.cars[0])
+            elif key == pygame.K_a:
+                self.model.use_object(self.model.cars[1])        
+        
+        elif state == GameState.WIN:
+            if key == pygame.K_RETURN:
+                self.model.state = GameState.MENU_JEU
+>>>>>>> Stashed changes
+
 
     def handle_menu_key(self, key: int) -> None:
         # Premier menu / ecran principal façon

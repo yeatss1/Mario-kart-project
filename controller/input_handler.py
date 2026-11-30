@@ -5,12 +5,15 @@ import pygame
 P1_INPUTS = {
     pygame.K_UP: "accelerate", pygame.K_DOWN: "decelerate",
     pygame.K_LEFT: "turn_left", pygame.K_RIGHT: "turn_right",
-    pygame.K_ESCAPE : "echap"
+    pygame.K_ESCAPE : "echap",
+    pygame.K_RCTRL : "objet" # J'avais mis KP0 de base mais faut avoir un keypad, pas forcement tt le monde
+
 }
 P2_INPUTS = {
     pygame.K_z: "accelerate", pygame.K_s: "decelerate",
     pygame.K_q: "turn_left", pygame.K_d: "turn_right",
-    pygame.K_ESCAPE : "echap"
+    pygame.K_ESCAPE : "echap",
+    pygame.K_a : "objet"
 }
 class InputHandler:
 
