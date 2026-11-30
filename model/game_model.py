@@ -69,8 +69,9 @@ class GameModel:
             car.checkpoints+=1 
             print(f"Voiture {car.color} a passer un CP ! Total CP : {car.checkpoints}")
 
-        if isinstance(new_tile, StartTile) &((car.checkpoints%3 == 0)&(car.checkpoints != 0)):
+        if isinstance(new_tile, StartTile) and not isinstance(tile, StartTile) and ((car.checkpoints%3 == 0)&(car.checkpoints != 0)):
             car.tours += 1
+            car.checkpoints = 0 # Pour empecher que l'on fasse un tour puis des aller retour sur la ligne d'arrivé 
             print(f"Voiture {car.color} a fait un tour ! Total tours : {car.tours}")
             if car.tours >= self.circuit.tours:
                 self.winner = car

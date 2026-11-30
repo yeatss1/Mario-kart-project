@@ -105,8 +105,12 @@ class GameView:
             surf, rect = car.get_rotated_car()
             self.screen.blit(surf, rect)
 
-        # surf, rect = model.car.get_rotated_car()
-        # self.screen.blit(surf, rect)
+        for i, car in enumerate(model.cars):
+            text = self.font.render(f"Joueur {i + 1} : Tour {car.tours}/{3}", True, car.color)
+            pos = (850, 30*i)
+            fond = text.get_rect(topleft=pos).inflate(16, 8)
+            pygame.draw.rect(self.screen, COLOR_PANEL, fond, border_radius=6)
+            self.screen.blit(text, pos)
 
     def _draw_win(self, model: GameModel) -> None:
         cx, cy = self.screen.get_rect().center
