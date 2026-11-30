@@ -5,14 +5,30 @@ from constants import (
     GameState
 )
 from model.game_model import GameModel
+from model.levels import CIRCUITS, TERRAINS
 
 
 class GameView:
+
+    PREVIEW_SIZE = (240, 180)
 
     def __init__(self, screen: pygame.Surface):
         self.screen = screen
         self.font = pygame.font.SysFont("Arial", 24)
         self.font_petit = pygame.font.SysFont("Arial", 18)
+        self.circuit_previews = [
+            self._build_preview(circuit["plan"]) for circuit in CIRCUITS
+        ]
+
+    def _build_preview(self, plan: list[str]) -> pygame.Surface:
+        layout = pygame.Surface((len(plan[0]), len(plan))) # Crée une surface pour ecrire
+        for row, line in enumerate(plan):
+            for col, letter in enumerate(line):
+                layout.set_at((col, row), TERRAINS[letter].color) # Recupere l'index + lettre -> map terrain
+
+        bounds = pygame.Rect((0, 0), self.PREVIEW_SIZE)
+        size = layout.get_rect().fit(bounds).size
+        return pygame.transform.scale(layout, size)
 
     def draw(self, model: GameModel) -> None:
         self.screen.fill(COLOR_BG)
@@ -50,25 +66,27 @@ class GameView:
         title = self.font_petit.render("Utilisez les fleches directionelles pour choisir une map", True, COLOR_ACCENT)
         self.screen.blit(title, title.get_rect(center=(cx, 135)))
 
-        options = [("CIRCUIT 1", GameState.RACING),
-                   ("CIRCUIT 2", GameState.RACING), 
-                   ("CIRCUIT 3", GameState.RACING)]
-        
-        btn_w, btn_h, gap = 240, 50, 30
-        x0 = (WINDOW_WIDTH - (3 * btn_w + 2 * gap)) // 2
+        gap = 30
+        btn_w, btn_h = self.PREVIEW_SIZE
+        count = len(self.circuit_previews)
+        x0 = (WINDOW_WIDTH - count * btn_w - (count - 1) * gap) // 2
 
-        for i, (label, _) in enumerate(options):
+        for i, preview in enumerate(self.circuit_previews):
             selected = (i == model.selected)
-            rect = pygame.Rect(x0 + i * (btn_w + gap), 320 - btn_h // 2, btn_w, 250)
+            rect = pygame.Rect(x0 + i * (btn_w + gap), 0, btn_w, btn_h)
+            rect.centery = WINDOW_HEIGHT // 2
 
             pygame.draw.rect(self.screen, COLOR_PANEL, rect, border_radius=8)
+            self.screen.blit(preview, preview.get_rect(center=rect.center))
             pygame.draw.rect(self.screen,
                              COLOR_ACCENT if selected else COLOR_PANEL_BORDER,
-                             rect, 4 if selected else 2, border_radius=8)
+                             rect, 4 if selected else 2)
 
             text_surf = self.font.render(
-                label, True, COLOR_ACCENT if selected else COLOR_TEXT)
-            self.screen.blit(text_surf, text_surf.get_rect(center=rect.center))
+                f"CIRCUIT {i + 1}", True, COLOR_ACCENT if selected else COLOR_TEXT)
+            text_rect = text_surf.get_rect(center=rect.center)
+            pygame.draw.rect(self.screen, COLOR_PANEL, text_rect.inflate(16, 6), border_radius=6)
+            self.screen.blit(text_surf, text_rect)
 
     def _draw_racing(self, model: GameModel) -> None:
         

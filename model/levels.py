@@ -83,7 +83,8 @@ MAP3 = [
 ]
 
 
-terrains = {
+
+TERRAINS = {
     "R": RoadTile,
     "H": GrassTile,
     "D" : DirtTile,
@@ -98,10 +99,10 @@ def construire_circuit(circuit: list[str], departs) -> Circuit:
         rangee = []
 
         for col, lettre in enumerate(ligne):
-            if lettre not in terrains:
+            if lettre not in TERRAINS:
                 raise ValueError(f"Terrain inconnu {lettre!r} en ({col}, {row})")
 
-            classe_case = terrains[lettre]
+            classe_case = TERRAINS[lettre]
             case = classe_case(col, row)
             rangee.append(case)
 

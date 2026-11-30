@@ -14,10 +14,10 @@ class GameModel:
         self.selected = 0 
 
     def select_next(self) -> None:
-        self.selected = (self.selected + 1) % 3
+        self.selected = (self.selected + 1) % len(CIRCUITS)
 
     def select_previous(self) -> None:
-        self.selected = (self.selected - 1) % 3
+        self.selected = (self.selected - 1) % len(CIRCUITS)
 
     def load_circuit(self) -> None:
         circuit = CIRCUITS[self.selected]

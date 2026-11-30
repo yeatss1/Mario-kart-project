@@ -20,7 +20,7 @@ class RoadTile:
             return self.sprite
         surface = pygame.Surface((tile_size, tile_size))
         surface.fill(self.color)
-        pygame.draw.rect(surface, (60, 60, 70), surface.get_rect(), 2)
+        #pygame.draw.rect(surface, (60, 60, 70), surface.get_rect(), 1) Removed tile grid
 
         self.sprite = surface
         return self.sprite
