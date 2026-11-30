@@ -2,13 +2,14 @@ from model.road_tile import RoadTile
 from constants import TILE_SIZE
 
 
-class Circuit:
+class Circuit():
 
-    def __init__(self,  grid: list[list[RoadTile]], departs =((14, 3), (14, 4))):
+    def __init__(self,  grid: list[list[RoadTile]], departs =((14, 3), (14, 4)), tours = 3):
         self.grid = grid
         self.rows = len(grid)
         self.cols = len(grid[0]) if grid else 0
         self.depart = list(departs) # Cases ou les voitures vont spawn quand l'on charge le circuit 
+        self.tours = tours # nombre de tours a faire
 
     def get_tile(self, col: int, row: int) -> RoadTile | None:
         if 0 <= row < self.rows and 0 <= col < self.cols:

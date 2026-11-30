@@ -22,6 +22,8 @@ class Car:
         self.facteur_max = 1 # Pour les modifications de vitesses selon les blocs
         self.grip = 1 # Adhérence de la voiture, sur glace on mettra 0.3 par exemple
         self.kill = 0 # Si égal à 1, la voiture "meurt", on fait respawn le joueur au point de depart
+        self.tours = 0 # Compteur de tours
+        self.checkpoints = 0 # Si besoin pour check les checkpoints
 
     def accelerate(self) -> None:
         """Touche avancer: accélère en marche avant / freine en marche arrière"""

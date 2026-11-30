@@ -1,7 +1,7 @@
 from constants import GameState, GRID_ROWS, GRID_COLS
 from model.car import Car
 from model.circuit import Circuit
-from model.road_tile import RoadTile
+from model.road_tile import RoadTile, StartTile
 from model.levels import ringTerrain, construire_circuit, CIRCUITS
 
 class GameModel:
@@ -52,3 +52,16 @@ class GameModel:
             # Si la voiture sort du terrain ça la remet à son point de depart.
             if not (0 <= car.x < w and 0 <= car.y < h):
                 car.respawn() 
+            # Verification de case
+
+            new_tile = self.circuit.get_tile_at_pixel(car.x, car.y)
+            if new_tile is None: # Voiture hors circuit
+                car.respawn()
+                continue
+            if new_tile is not tile:
+                self.on_enter(car, new_tile)
+
+    def on_enter(self, car, new_tile):
+        if isinstance(new_tile, StartTile):
+            car.tours += 1
+            print(f"Voiture {car.color} a fait un tour ! Total tours : {car.tours}")

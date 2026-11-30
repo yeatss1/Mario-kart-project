@@ -44,3 +44,7 @@ class LavaTile(RoadTile):
 
     color = (228, 34, 23)
     kill = 1
+
+class StartTile(RoadTile):
+    color = (255, 255, 0) # Jaune
+

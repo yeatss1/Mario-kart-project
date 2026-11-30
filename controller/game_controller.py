@@ -5,6 +5,7 @@ from constants import (
     GameState
 )
 from model.game_model import GameModel
+from model.road_tile import StartTile
 from view.game_view import GameView
 from controller.input_handler import InputHandler, P1_INPUTS, P2_INPUTS
 
