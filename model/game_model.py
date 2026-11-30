@@ -10,6 +10,7 @@ class GameModel:
         self.state: str = GameState.MENU
         self.circuit: Circuit | None = None
         self.cars : list[Car] | None = None # 2 voitures
+        self.winner : Car | None = None # Gagnant de la course
 
         self.selected = 0 
 
@@ -20,6 +21,7 @@ class GameModel:
         self.selected = (self.selected - 1) % len(CIRCUITS)
 
     def load_circuit(self) -> None:
+        self.winner = None
         circuit = CIRCUITS[self.selected]
         self.circuit = construire_circuit(circuit["plan"], circuit["departs"])
         self.cars = [Car(col, row, color)
@@ -65,3 +67,7 @@ class GameModel:
         if isinstance(new_tile, StartTile):
             car.tours += 1
             print(f"Voiture {car.color} a fait un tour ! Total tours : {car.tours}")
+            if car.tours >= self.circuit.tours:
+                self.winner = car
+                self.state = GameState.WIN
+                return # On finit l'update direct

@@ -24,6 +24,7 @@ class GameState:
     MENU = "menu"
     MENU_JEU = "menu_jeu"
     RACING = "racing"
+    WIN = "win"
 
 
 # --- Couleurs UI ---

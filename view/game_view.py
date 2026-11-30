@@ -38,6 +38,8 @@ class GameView:
             self._draw_menu_jeu(model)
         elif model.state == GameState.RACING:
             self._draw_racing(model)
+        elif model.state == GameState.WIN:
+            self._draw_win(model)
         pygame.display.flip()
 
     def _draw_menu(self, model: GameModel) -> None:
@@ -105,3 +107,12 @@ class GameView:
 
         # surf, rect = model.car.get_rotated_car()
         # self.screen.blit(surf, rect)
+
+    def _draw_win(self, model: GameModel) -> None:
+        cx, cy = self.screen.get_rect().center
+
+        titre = self.font.render(f"Le joueur {model.winner.color} a gagné !", True, COLOR_ACCENT)
+        self.screen.blit(titre, titre.get_rect(center=(cx, cy)))
+
+        aide = self.font_petit.render("Entrée pour choisir un circuit", True, COLOR_TEXT)
+        self.screen.blit(aide, aide.get_rect(center=(cx, cy + 40)))

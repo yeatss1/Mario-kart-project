@@ -46,6 +46,9 @@ class GameController:
         elif state == GameState.RACING:
             if key == pygame.K_ESCAPE:
                 self.model.state = GameState.MENU_JEU  
+        elif state == GameState.WIN:
+            if key == pygame.K_RETURN:
+                self.model.state = GameState.MENU_JEU
 
     def handle_menu_key(self, key: int) -> None:
         # Premier menu / ecran principal façon
