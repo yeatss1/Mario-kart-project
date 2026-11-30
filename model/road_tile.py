@@ -48,3 +48,6 @@ class LavaTile(RoadTile):
 class StartTile(RoadTile):
     color = (255, 255, 0) # Jaune
 
+class CPT(RoadTile): #Checkpoint Tile 
+
+    color = (255,182,193) # Rose clair 

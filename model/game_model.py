@@ -1,7 +1,7 @@
 from constants import GameState, GRID_ROWS, GRID_COLS
 from model.car import Car
 from model.circuit import Circuit
-from model.road_tile import RoadTile, StartTile
+from model.road_tile import RoadTile, StartTile, CPT
 from model.levels import ringTerrain, construire_circuit, CIRCUITS
 
 class GameModel:
@@ -61,10 +61,15 @@ class GameModel:
                 car.respawn()
                 continue
             if new_tile is not tile:
-                self.on_enter(car, new_tile)
+                self.on_enter(car, new_tile, tile)
+                # car.prev_tile = new_tile
 
-    def on_enter(self, car, new_tile):
-        if isinstance(new_tile, StartTile):
+    def on_enter(self, car, new_tile, tile): 
+        if isinstance(new_tile, CPT) and not isinstance(tile, CPT): # à verifier prcq mon pc avait des ptits lag avec cette methode 
+            car.checkpoints+=1 
+            print(f"Voiture {car.color} a passer un CP ! Total CP : {car.checkpoints}")
+
+        if isinstance(new_tile, StartTile) &((car.checkpoints%3 == 0)&(car.checkpoints != 0)):
             car.tours += 1
             print(f"Voiture {car.color} a fait un tour ! Total tours : {car.tours}")
             if car.tours >= self.circuit.tours:

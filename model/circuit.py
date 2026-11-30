@@ -10,6 +10,7 @@ class Circuit():
         self.cols = len(grid[0]) if grid else 0
         self.depart = list(departs) # Cases ou les voitures vont spawn quand l'on charge le circuit 
         self.tours = tours # nombre de tours a faire
+        # self.checkpoints = checkpoints # nombre de checkpoints à valider pour faire un tour
 
     def get_tile(self, col: int, row: int) -> RoadTile | None:
         if 0 <= row < self.rows and 0 <= col < self.cols:

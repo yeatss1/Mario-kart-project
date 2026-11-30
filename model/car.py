@@ -24,6 +24,7 @@ class Car:
         self.kill = 0 # Si égal à 1, la voiture "meurt", on fait respawn le joueur au point de depart
         self.tours = 0 # Compteur de tours
         self.checkpoints = 0 # Si besoin pour check les checkpoints
+        #self.prev_tile = None # Tile precedente pour verifier qu'on n'augmente pas le nbr de tours ou CP de plus d'un à la fois
 
     def accelerate(self) -> None:
         """Touche avancer: accélère en marche avant / freine en marche arrière"""
