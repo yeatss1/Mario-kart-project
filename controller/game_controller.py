@@ -49,11 +49,13 @@ class GameController:
         elif state == GameState.WIN:
             if key == pygame.K_RETURN:
                 self.model.state = GameState.MENU_JEU
+        elif state == GameState.NAME_CHOICE:
+            self.handle_name_key(key)
 
     def handle_menu_key(self, key: int) -> None:
         # Premier menu / ecran principal façon
         if key == pygame.K_RETURN:
-            self.model.state = GameState.MENU_JEU
+            self.model.state = GameState.NAME_CHOICE
         elif key == pygame.K_ESCAPE: #Quitte le jeu
             self.quit()
 
@@ -67,6 +69,10 @@ class GameController:
             self.model.state = GameState.RACING
         elif key == pygame.K_ESCAPE:
             self.model.state = GameState.MENU # retour au menu d'accueil
+
+    def handle_name_key(self, key: int) -> None:
+        if key == pygame.K_RETURN:
+            self.model.state = GameState.MENU_JEU
 
     def update(self) -> None:
         if self.model.state != GameState.RACING:

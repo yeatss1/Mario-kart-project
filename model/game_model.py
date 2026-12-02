@@ -11,6 +11,8 @@ class GameModel:
         self.circuit: Circuit | None = None
         self.cars : list[Car] | None = None # 2 voitures
         self.winner : Car | None = None # Gagnant de la course
+        self.player_names = ["", ""]
+        self.active_name_index = 0 # Permet de gerer la selection de nom
 
         self.selected = 0 
 
