@@ -1,3 +1,5 @@
+from tkinter.font import names
+
 import pygame
 import sys
 from constants import (
@@ -35,6 +37,9 @@ class GameController:
 
             elif event.type == pygame.KEYDOWN:
                 self.handle_keydown(event.key)
+            elif event.type == pygame.TEXTINPUT and self.model.state == GameState.NAME_CHOICE:
+                i = self.model.active_name_index
+                self.model.player_names[i] += event.text
 
     def handle_keydown(self, key: int) -> None:
         state = self.model.state
@@ -49,11 +54,13 @@ class GameController:
         elif state == GameState.WIN:
             if key == pygame.K_RETURN:
                 self.model.state = GameState.MENU_JEU
+        elif state == GameState.NAME_CHOICE:
+            self.handle_name_key(key)
 
     def handle_menu_key(self, key: int) -> None:
         # Premier menu / ecran principal façon
         if key == pygame.K_RETURN:
-            self.model.state = GameState.MENU_JEU
+            self.model.state = GameState.NAME_CHOICE
         elif key == pygame.K_ESCAPE: #Quitte le jeu
             self.quit()
 
@@ -67,6 +74,20 @@ class GameController:
             self.model.state = GameState.RACING
         elif key == pygame.K_ESCAPE:
             self.model.state = GameState.MENU # retour au menu d'accueil
+
+    def handle_name_key(self, key: int) -> None:
+        names = self.model.player_names
+        i = self.model.active_name_index
+        if key == pygame.K_RETURN:
+            for j, name in enumerate(names):
+                names[j] = name.strip() or f"Joueur {j + 1}" # Si vide, nom par default
+            self.model.state = GameState.MENU_JEU
+        elif key == pygame.K_BACKSPACE:
+             names[i] = names[i][:-1] # Retrait du dernier char
+        elif key == pygame.K_TAB:
+            self.model.active_name_index = (i + 1) % len(names) # 1 ou 0
+        elif key == pygame.K_ESCAPE:
+            self.model.state = GameState.MENU
 
     def update(self) -> None:
         if self.model.state != GameState.RACING:

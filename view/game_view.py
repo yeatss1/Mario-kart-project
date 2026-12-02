@@ -40,6 +40,8 @@ class GameView:
             self._draw_racing(model)
         elif model.state == GameState.WIN:
             self._draw_win(model)
+        elif model.state == GameState.NAME_CHOICE:
+            self._draw_name_choice(model)
         pygame.display.flip()
 
     def _draw_menu(self, model: GameModel) -> None:
@@ -106,8 +108,8 @@ class GameView:
             self.screen.blit(surf, rect)
 
         for i, car in enumerate(model.cars):
-            text = self.font.render(f"Joueur {i + 1} : Tour {car.tours}/{3}", True, car.color)
-            pos = (850, 30*i)
+            text = self.font.render(f"{car.name} : Tour {car.tours}/{3}", True, car.color)
+            pos = (820, 30*i)
             fond = text.get_rect(topleft=pos).inflate(16, 8)
             pygame.draw.rect(self.screen, COLOR_PANEL, fond, border_radius=6)
             self.screen.blit(text, pos)
@@ -115,8 +117,59 @@ class GameView:
     def _draw_win(self, model: GameModel) -> None:
         cx, cy = self.screen.get_rect().center
 
-        titre = self.font.render(f"Le joueur {model.winner.color} a gagné !", True, COLOR_ACCENT)
+        titre = self.font.render(f"Le joueur {model.winner.name} a gagné !", True, COLOR_ACCENT)
         self.screen.blit(titre, titre.get_rect(center=(cx, cy)))
 
         aide = self.font_petit.render("Entrée pour choisir un circuit", True, COLOR_TEXT)
         self.screen.blit(aide, aide.get_rect(center=(cx, cy + 40)))
+
+    def _draw_name_choice(self, model: GameModel) -> None:
+        cx = WINDOW_WIDTH // 2
+        cy = WINDOW_HEIGHT // 2
+
+        title = self.font.render("Choisissez vos pseudos", True, COLOR_ACCENT)
+        self.screen.blit(title, title.get_rect(center=(cx, cy - 170)))
+
+        colors = [(255, 0, 0), (0, 120, 255)]
+        cursor_visible = (pygame.time.get_ticks() // 500) % 2 == 0 # Clignotement du curseur (500 ms)
+
+        for i, name in enumerate(model.player_names):
+            active = (i == model.active_name_index)
+            color = colors[i]
+
+            # Un champ au-dessus du centre, l'autre en dessous
+            box = pygame.Rect(0, 0, 440, 70)
+            box.center = (cx, cy - 55 + i * 110)
+
+            pygame.draw.rect(self.screen, COLOR_PANEL, box, border_radius=10)
+            pygame.draw.rect(
+                self.screen,
+                color if active else COLOR_PANEL_BORDER,
+                box,
+                width=3 if active else 2,
+                border_radius=10,
+            )
+
+            # La pastille indique la couleur de la voiture
+            pygame.draw.circle(self.screen, color, (box.left + 28, box.centery), 9)
+
+            # Le nom par défaut apparaît en gris si le champ est vide
+            label = name or f"Joueur {i + 1}"
+            text_color = COLOR_TEXT if name else (170, 170, 190)
+            text = self.font.render(label, True, text_color)
+            text_rect = text.get_rect(midleft=(box.left + 54, box.centery))
+            self.screen.blit(text, text_rect)
+
+            # Curseur après le pseudo, ou au début si le champ est vide
+            if active and cursor_visible:
+                x = text_rect.right + 2 if name else text_rect.left - 3
+                pygame.draw.line(
+                    self.screen, COLOR_TEXT,
+                    (x, box.centery - 14), (x, box.centery + 14), 2
+                )
+
+        hint = self.font_petit.render(
+            "Tab pour changer de joueur   ·   Entrée pour valider   ·   Échap pour revenir",
+            True, COLOR_TEXT
+        )
+        self.screen.blit(hint, hint.get_rect(center=(cx, cy + 155)))
