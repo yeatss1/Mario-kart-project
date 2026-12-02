@@ -26,8 +26,13 @@ class GameModel:
         self.winner = None
         circuit = CIRCUITS[self.selected]
         self.circuit = construire_circuit(circuit["plan"], circuit["departs"])
-        self.cars = [Car(col, row, color)
-            for (col, row), color in zip(self.circuit.depart, [(255, 0, 0), (0, 120, 255)])]
+        colors = [(255, 0, 0), (0, 120, 255)]
+        self.cars = [
+            Car(col, row, color, name)
+            for (col, row), color, name in zip(
+                self.circuit.depart, colors, self.player_names
+            )
+        ]
 
     # def load_circuit_construct(self) -> None:
     #     self.circuit = construire_circuit(CIRCUITS[self.selected])

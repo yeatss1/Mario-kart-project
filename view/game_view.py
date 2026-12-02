@@ -108,8 +108,8 @@ class GameView:
             self.screen.blit(surf, rect)
 
         for i, car in enumerate(model.cars):
-            text = self.font.render(f"Joueur {i + 1} : Tour {car.tours}/{3}", True, car.color)
-            pos = (850, 30*i)
+            text = self.font.render(f"{car.name} : Tour {car.tours}/{3}", True, car.color)
+            pos = (820, 30*i)
             fond = text.get_rect(topleft=pos).inflate(16, 8)
             pygame.draw.rect(self.screen, COLOR_PANEL, fond, border_radius=6)
             self.screen.blit(text, pos)
@@ -117,7 +117,7 @@ class GameView:
     def _draw_win(self, model: GameModel) -> None:
         cx, cy = self.screen.get_rect().center
 
-        titre = self.font.render(f"Le joueur {model.winner.color} a gagné !", True, COLOR_ACCENT)
+        titre = self.font.render(f"Le joueur {model.winner.name} a gagné !", True, COLOR_ACCENT)
         self.screen.blit(titre, titre.get_rect(center=(cx, cy)))
 
         aide = self.font_petit.render("Entrée pour choisir un circuit", True, COLOR_TEXT)
