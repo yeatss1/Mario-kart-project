@@ -1,8 +1,10 @@
 from constants import GameState, GRID_ROWS, GRID_COLS
-from model.car import Car
+from model.car import Car # drop_objet
 from model.circuit import Circuit
-from model.road_tile import RoadTile, StartTile, CPT
+from model.road_tile import RoadTile
+from model.road_tile import RoadTile, StartTile, CPT, ObjetTile
 from model.levels import ringTerrain, construire_circuit, CIRCUITS
+import random
 
 class GameModel:
 
@@ -10,18 +12,16 @@ class GameModel:
         self.state: str = GameState.MENU
         self.circuit: Circuit | None = None
         self.cars : list[Car] | None = None # 2 voitures
-        self.winner : Car | None = None # Gagnant de la course
 
         self.selected = 0 
 
     def select_next(self) -> None:
-        self.selected = (self.selected + 1) % len(CIRCUITS)
+        self.selected = (self.selected + 1) % 3
 
     def select_previous(self) -> None:
-        self.selected = (self.selected - 1) % len(CIRCUITS)
+        self.selected = (self.selected - 1) % 3
 
     def load_circuit(self) -> None:
-        self.winner = None
         circuit = CIRCUITS[self.selected]
         self.circuit = construire_circuit(circuit["plan"], circuit["departs"])
         self.cars = [Car(col, row, color)
@@ -47,7 +47,7 @@ class GameModel:
             tile = self.circuit.get_tile_at_pixel(car.x, car.y)
             car.facteur_max = tile.facteur_max if tile else 1.0
             car.grip = tile.grip if tile else 1.0
-            if tile.kill == 1 :
+            if tile.kill == 1:
                 car.respawn()
                 continue
             car.update_position()
@@ -63,6 +63,9 @@ class GameModel:
             if new_tile is not tile:
                 self.on_enter(car, new_tile, tile)
                 # car.prev_tile = new_tile
+            
+            # if car.objet != None :
+            #     if 
 
     def on_enter(self, car, new_tile, tile): 
         if isinstance(new_tile, CPT) and not isinstance(tile, CPT): # à verifier prcq mon pc avait des ptits lag avec cette methode 
@@ -77,3 +80,39 @@ class GameModel:
                 self.winner = car
                 self.state = GameState.WIN
                 return # On finit l'update direct
+
+        # if isinstance(new_tile, ObjetTile) and not isinstance(tile, ObjetTile) and car.objet is None:
+        #     car.objet = drop_objet()
+
+# PARTIE OBJETS / JE VAIS REVENIR DESSUS PLUS TARD JAI DU MAL ET FAUT FAIRE DERAPAGE FIRST
+
+# Dico des différents objets selon leurs rareté /////// A VOIR SI ON METS CE DICO DANS CONSTANTS.PY
+LISTES_OBJETS = {"Commun":["Boost", "Banane"],
+                    "Rare": ["Bombe"],
+                    "Epique": ["Etoile"], 
+                    "Legendaire": ["Carapace bleue"],}
+# Proba de drop des objets selon leur rareté en % 
+PROBAS_RARETE = {"Commun": 60, "Rare": 20, "Epique": 15, "Legendaire": 5} 
+
+def drop_objet(self):
+    rarete = random.choices(list(PROBAS_RARETE),list(PROBAS_RARETE.values()))[0] # Recupere une rarete selon son poids   
+    nom = random.choice(self.LISTES_OBJETS[rarete]) # Recupere un objet random dans cette rarete
+
+    return nom 
+
+# def use_object(self, car):
+#     if car.objet is None:
+#         return
+#     if car.objet == "Boost":
+#         car.facteur_max = 1.5    
+#     if car.objet == "Banane" : 
+#         pos = (self.x, self.y) 
+#         tile = self.circuit.get_tile_at_pixel(car.x, car.y)
+#         # self.circuit.
+#     # if car.objet == "Etoile" : 
+#     #     car.invulnerable = True
+#     # if car.objet == "Carapace bleue" : 
+
+#     # if car.objet == "Bombe" : 
+
+#     car.objet = None

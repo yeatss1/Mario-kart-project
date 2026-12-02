@@ -1,5 +1,5 @@
 from model.circuit import Circuit
-from model.road_tile import GrassTile, RoadTile, DirtTile,IceTile, LavaTile, StartTile, CPT
+from model.road_tile import BoostTile, GrassTile, ObjetTile, RoadTile, DirtTile,IceTile, LavaTile, StartTile, CPT
 
 ringTerrain = [
     "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
@@ -91,8 +91,10 @@ TERRAINS = {
     "I" : IceTile,
     "L" : LavaTile,
     "S" : StartTile,
-    "C" : CPT
-}
+    "C" : CPT,
+    "B" : BoostTile,
+    "O" : ObjetTile 
+    }
 
 def construire_circuit(circuit: list[str], departs) -> Circuit:
     grille = []

@@ -33,12 +33,14 @@ class GrassTile(RoadTile):
 class DirtTile(RoadTile):
 
     color = (88,41,0) # Marron
-    facteur_max = 0.75
+    facteur_max = 0.85
+    grip = 0.8
 
 class IceTile(RoadTile):
 
     color = (208, 241, 247) # Bleu ciel / glace "Wind" #D0F1F7
-    grip = 0.7
+    grip = 0.25
+    facteur_max = 1.05
 
 class LavaTile(RoadTile):
 
@@ -51,3 +53,18 @@ class StartTile(RoadTile):
 class CPT(RoadTile): #Checkpoint Tile 
 
     color = (255,182,193) # Rose clair 
+
+class BoostTile(RoadTile):
+
+    color = (255,92,0) # Neon Orange
+    facteur_max = 1.75 # Boost de vitesse 
+
+class ObjetTile(RoadTile):
+
+    color = (57, 255, 20) # Vert electrique pour les blocs d'objet
+    objet = True 
+
+# class BananaTile(RoadTile): à mediter sur comment implementer cet item 
+
+#     color = (255, 255, 50) # Jaune façon faut que je reverifie
+#     facteur_max = 0.3 # Slow
