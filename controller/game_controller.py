@@ -111,6 +111,8 @@ class GameController:
             car.turn_left()
         if player_input['turn_right']:
             car.turn_right()
+        # if player_input['drift']:
+        #     car.derapage(player_input['drift'])
         # if player_input['echap']:
         #     pygame.quit() 
 

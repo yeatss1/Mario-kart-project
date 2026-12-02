@@ -19,6 +19,11 @@ CAR_WIDTH = 25
 CAR_LENGTH = 40
 CAR_TURN_ANGLE = 0.05
 
+# DRIFT 
+
+CAR_DRIFT_SLIDE = 0.2 # écart à partir duquel on glisse vraiment
+CAR_DRIFT_MIN_FPS = 30 # il faut glisser au moins 0,5 s pour avoir un boost
+CAR_DRIFT_MAX_FPS = 90 # boost maximal (1,5 s)
 
 class GameState:
     MENU = "menu"
@@ -34,3 +39,4 @@ COLOR_TEXT = (240, 240, 240)
 COLOR_ACCENT = (255, 200, 0)
 COLOR_PANEL = (30, 30, 50)
 COLOR_PANEL_BORDER = (60, 60, 100)
+

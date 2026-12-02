@@ -4,9 +4,9 @@ from constants import (
     CAR_ACCELERATION, CAR_BRAKE, CAR_REVERSE_ACCELERATION,
     CAR_MAX_SPEED, CAR_MAX_REVERSE_SPEED,
     CAR_WIDTH, CAR_LENGTH, TILE_SIZE, CAR_TURN_ANGLE,
-    CAR_AIR_DRAG, CAR_STOP_SPEED
+    CAR_AIR_DRAG, CAR_STOP_SPEED,
+    CAR_DRIFT_MAX_FPS, CAR_DRIFT_MIN_FPS, CAR_DRIFT_SLIDE
 )
-
 
 class Car:
 
@@ -26,6 +26,11 @@ class Car:
         self.tours = 0 # Compteur de tours
         self.checkpoints = 0 # Si besoin pour check les checkpoints
         #self.prev_tile = None # Tile precedente pour verifier qu'on n'augmente pas le nbr de tours ou CP de plus d'un à la fois
+        
+        self.move_angle = 0.0     # direction réelle du déplacement
+        self.drift = False # drift ou non
+        self.drift_FPS = 0 # frame de drift (60FPS)
+        self.boost_FPS = 0 # frame de boost 
 
     def accelerate(self) -> None:
         """Touche avancer: accélère en marche avant / freine en marche arrière"""
@@ -43,9 +48,13 @@ class Car:
 
     def turn_left(self):
         self.angle += CAR_TURN_ANGLE*self.grip 
+        if self.drift : # pas le meme angle si on drift TEST
+            self.angle += 1.4*CAR_TURN_ANGLE*self.grip
         
     def turn_right(self):
         self.angle -= CAR_TURN_ANGLE*self.grip
+        if self.drift : # pas le meme angle si on drift
+            self.angle -= 1.4*CAR_TURN_ANGLE*self.grip
 
     def apply_air_drag(self) -> None:
         """Ralentit la voiture proportionnellement à la vitesse"""
@@ -55,14 +64,33 @@ class Car:
 
     def max_speed(self) -> None:
         """Limite la vitesse en marche avant/arrière"""
+        if self.boost_FPS > 0:
+            self.facteur_max += 0.75 # J'ai mis une addition au cas ou on est sur un bloc boost + drift
         self.speed = max(-CAR_MAX_REVERSE_SPEED, min(self.speed, CAR_MAX_SPEED))*self.facteur_max
 
     def update_position(self) -> None:
         """Frottements, Limite la vitesse puis déplace la voiture de "speed" pixels dans la direction de son angle"""
+
+        if self.boost_FPS > 0:
+            self.facteur_max = 1.1 # Petit boost de vitesse lors du drift, mais plus conséquent apres
+            self.boost_FPS -= 1
         self.apply_air_drag()
-        self.max_speed()
-        self.x += self.speed * m.cos(self.angle)
-        self.y -= self.speed * m.sin(self.angle)    #Axe y orienté vers le bas
+        self.max_speed()    
+
+        # diff entre l'arriere de la voiture et l'avant pour le drift : 
+        diff = (self.angle - self.move_angle + m.pi) % (2 * m.pi) - m.pi #mdr merci vscode qui me propose ce poulet ?? (ça a l'air de très bien marcher)
+
+        if abs(diff) > CAR_DRIFT_SLIDE and abs(self.speed) >= 0.1 : # DRIFT
+            print(f"Le joueur {self.color} drift")
+            self.drift = True
+            self.drift_FPS += 1
+        elif self.drift:
+            self.stop_drift()
+
+
+        self.move_angle += diff*self.grip*0.27
+        self.x += self.speed * m.cos(self.move_angle)
+        self.y -= self.speed * m.sin(self.move_angle)    #Axe y orienté vers le bas
 
         # print(round(self.speed, 2)) ça faisait lag le code à la mort
 
@@ -87,3 +115,11 @@ class Car:
         self.x, self.y = self.spawnX, self.spawnY
         self.speed = 0.0
         self.angle = 0.0
+        self.drift_FPS, self.boost_FPS = 0, 0       
+
+    def stop_drift(self):
+        self.drift = False
+        if self.drift_FPS >= CAR_DRIFT_MIN_FPS: # Pour rajouter un boost de vitesse à la fin du drift
+            self.boost_FPS = min(self.drift_FPS, CAR_DRIFT_MAX_FPS)
+            self.facteur_max = 1.2 # test
+        self.drift_FPS = 0
