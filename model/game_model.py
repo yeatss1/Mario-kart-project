@@ -1,9 +1,9 @@
 from constants import GameState, GRID_ROWS, GRID_COLS
 from model.car import Car # drop_objet
 from model.circuit import Circuit
-from model.road_tile import RoadTile
-from model.road_tile import RoadTile, StartTile, CPT, ObjetTile
+from model.road_tile import RoadTile, StartTile, CPT, ObjetTile, BoostTile
 from model.levels import ringTerrain, construire_circuit, CIRCUITS
+from constants import CAR_BOOST_TILE_FRAMES
 import random
 
 class GameModel:
@@ -88,6 +88,9 @@ class GameModel:
                 self.winner = car
                 self.state = GameState.WIN
                 return # On finit l'update direct
+
+        if isinstance(new_tile, BoostTile):
+            car.start_boost(CAR_BOOST_TILE_FRAMES)
 
         # if isinstance(new_tile, ObjetTile) and not isinstance(tile, ObjetTile) and car.objet is None:
         #     car.objet = drop_objet()

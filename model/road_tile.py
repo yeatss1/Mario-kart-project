@@ -28,12 +28,12 @@ class RoadTile:
 class GrassTile(RoadTile):
 
     color = (50, 150, 50)
-    facteur_max = 0.9
+    facteur_max = 0.5
 
 class DirtTile(RoadTile):
 
     color = (88,41,0) # Marron
-    facteur_max = 0.85
+    facteur_max = 0.3
     grip = 0.8
 
 class IceTile(RoadTile):
@@ -57,7 +57,6 @@ class CPT(RoadTile): #Checkpoint Tile
 class BoostTile(RoadTile):
 
     color = (255,92,0) # Neon Orange
-    facteur_max = 1.75 # Boost de vitesse 
 
 class ObjetTile(RoadTile):
 
