@@ -10,10 +10,10 @@ CAR_ACCELERATION = 0.2
 CAR_BRAKE = 0.3
 CAR_REVERSE_ACCELERATION = 0.05
 
-CAR_AIR_DRAG = 0.02     #Frottement de l'air - fraction de vitesse perdue par frame
+CAR_AIR_DRAG = 0.017     #Frottement de l'air - fraction de vitesse perdue par frame
 CAR_STOP_SPEED = 0.03   #En dessous de cette vitesse -> Voiture arrétée
-CAR_MAX_SPEED = 8
-CAR_MAX_REVERSE_SPEED = 2.5
+CAR_MAX_SPEED = 7
+CAR_MAX_REVERSE_SPEED = 3
 CAR_OVERSPEED_DRAG = 0.03 # Ralentissement par frame quand la voiture dépasse sa vitesse max (boost)
 
 CAR_WIDTH = 25
@@ -24,15 +24,15 @@ CAR_FULL_TURN_SPEED = 2.0 # Vitesse à partir de laquelle la voiture tourne au m
 
 
 # DRIFT 
-CAR_DRIFT_TURN_FACTOR = 1.5     #dérapage facilite le virage
+CAR_DRIFT_TURN_FACTOR = 1.4     #dérapage facilite le virage
 CAR_DRIFT_REALIGN = 0.08        #Part rattrapée par frame (ecart des 2 angles) 
-CAR_DRIFT_END = 0.05            #rad à partir duquel la voiture readhère
+CAR_DRIFT_END = 0.1            #rad à partir duquel la voiture readhère
 
 
 # Boost
 CAR_BOOST_FACTOR = 1.5          # Multiplie la vitesse max pendant un boost
 CAR_BOOST_ACCELERATION = 0.3    # Accélération supplémentaire par frame
-CAR_BOOST_TILE_FRAMES = 60      # Durée du boost
+CAR_BOOST_TILE_FRAMES = 45      # Durée du boost
 
 
 class GameState:

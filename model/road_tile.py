@@ -7,8 +7,8 @@ class RoadTile: # 32x32 px
     color = (80, 80, 90)
     facteur_max = 1     #Facteur vitesse max
     grip = 1            #Facteur adhérence
-    lim_drift = 0.25     #Charge latérale à partir de laquelle la voiture derape
-    slide_friction = 0.04 
+    lim_drift = 0.3     #Charge latérale à partir de laquelle la voiture derape
+    slide_friction = 0.025 
     kill = 0           
     pixels = []         
     taille_pixel = 3
@@ -38,8 +38,8 @@ class GrassTile(RoadTile):
     color = (50, 150, 50)
     facteur_max = 0.5
     grip = 0.7
-    lim_drift = 0.12
-    slide_friction = 0.020
+    lim_drift = 0.17
+    slide_friction = 0.012
     
     pixels = [
     (25, 25, (72, 178, 66)), # vert clair
@@ -55,8 +55,8 @@ class DirtTile(RoadTile):
     color = (88,41,0) # Marron
     facteur_max = 0.3
     grip = 0.6
-    lim_drift = 0.06
-    slide_friction = 0.010
+    lim_drift = 0.08
+    slide_friction = 0.008
 
     pixels = [
     (8, 20, (120, 60, 0)), # Marron clair
@@ -72,9 +72,9 @@ class IceTile(RoadTile):
 
     color = (208, 241, 247) # Bleu ciel / glace "Wind" #D0F1F7
     facteur_max = 1.05
-    grip = 0.5
+    grip = 0.4
     lim_drift = 0.02
-    slide_friction = 0.
+    slide_friction = 0.0
 
     pixels = [(8, 20, (255, 255, 255)), # à la minecraft
               (10, 18, (255, 255, 255)), 

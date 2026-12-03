@@ -142,7 +142,7 @@ class Car:
 
         if self.drift:
             self.move_angle += gap*CAR_DRIFT_REALIGN   #RÉALIGNEMENT PROGRESSIF
-            #self.speed *= 1-self.slide_friction     #friction du terrain
+            self.speed *= 1-self.slide_friction     #friction du terrain
             if abs(self.angle_gap()) < CAR_DRIFT_END:
                 self.drift = False
 
