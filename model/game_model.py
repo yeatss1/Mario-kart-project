@@ -51,39 +51,34 @@ class GameModel:
             return
         
         w, h = self.circuit.pixel_width(), self.circuit.pixel_height()
+        tile = None
         for car in self.cars:
-            tile = self.circuit.get_tile_at_pixel(car.x, car.y)
-            car.facteur_max = tile.facteur_max if tile else 1.0
-            car.grip = tile.grip if tile else 1.0
-            if tile.kill == 1:
-                car.respawn()
-                continue
-            car.update_position()
-            # Si la voiture sort du terrain ça la remet à son point de depart.
-            if not (0 <= car.x < w and 0 <= car.y < h):
-                car.respawn() 
-            # Verification de case
+            ntile = self.circuit.get_tile_at_pixel(car.x, car.y)
+            if ntile is not tile:
+                self.on_enter(car, ntile, tile)
 
-            new_tile = self.circuit.get_tile_at_pixel(car.x, car.y)
-            if new_tile is None: # Voiture hors circuit
+            tile = ntile
+
+            if tile is None or tile.kill == 1:
                 car.respawn()
                 continue
-            if new_tile is not tile:
-                self.on_enter(car, new_tile, tile)
-                # car.prev_tile = new_tile
+            
+            car.set_terrain(tile)
+            car.update_position()
             
             # if car.objet != None :
             #     if 
 
+
     def on_enter(self, car, new_tile, tile): 
         if isinstance(new_tile, CPT) and not isinstance(tile, CPT): # à verifier prcq mon pc avait des ptits lag avec cette methode 
             car.checkpoints+=1 
-            print(f"Voiture {car.color} a passer un CP ! Total CP : {car.checkpoints}")
+            #print(f"Voiture {car.color} a passer un CP ! Total CP : {car.checkpoints}")
 
         if isinstance(new_tile, StartTile) and not isinstance(tile, StartTile) and ((car.checkpoints%3 == 0)&(car.checkpoints != 0)):
             car.tours += 1
             car.checkpoints = 0 # Pour empecher que l'on fasse un tour puis des aller retour sur la ligne d'arrivé 
-            print(f"Voiture {car.color} a fait un tour ! Total tours : {car.tours}")
+            #print(f"Voiture {car.color} a fait un tour ! Total tours : {car.tours}")
             if car.tours >= self.circuit.tours:
                 self.winner = car
                 self.state = GameState.WIN
@@ -94,6 +89,11 @@ class GameModel:
 
         # if isinstance(new_tile, ObjetTile) and not isinstance(tile, ObjetTile) and car.objet is None:
         #     car.objet = drop_objet()
+
+
+
+
+
 
 # PARTIE OBJETS / JE VAIS REVENIR DESSUS PLUS TARD JAI DU MAL ET FAUT FAIRE DERAPAGE FIRST
 

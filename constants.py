@@ -6,35 +6,33 @@ TILE_SIZE = 32 # 2 fois plus de tiles qu'au départ pour avoir des circuits plus
 GRID_COLS = 32
 GRID_ROWS = 24
 
-CAR_ACCELERATION = 0.15
+CAR_ACCELERATION = 0.2
 CAR_BRAKE = 0.3
 CAR_REVERSE_ACCELERATION = 0.05
 
-CAR_AIR_DRAG = 0.02 #Frottement de l'air - fraction de vitesse perdue par frame
-CAR_STOP_SPEED = 0.03 #En dessous de cette vitesse -> Voiture arrétée
-CAR_MAX_SPEED = 7
+CAR_AIR_DRAG = 0.02     #Frottement de l'air - fraction de vitesse perdue par frame
+CAR_STOP_SPEED = 0.03   #En dessous de cette vitesse -> Voiture arrétée
+CAR_MAX_SPEED = 8
 CAR_MAX_REVERSE_SPEED = 2.5
 CAR_OVERSPEED_DRAG = 0.03 # Ralentissement par frame quand la voiture dépasse sa vitesse max (boost)
 
 CAR_WIDTH = 25
 CAR_LENGTH = 40
 
-CAR_TURN_ANGLE = 0.05
+CAR_TURN_ANGLE = 0.04
 CAR_FULL_TURN_SPEED = 2.0 # Vitesse à partir de laquelle la voiture tourne au maximum
 
 
 # DRIFT 
-CAR_DRIFT_SLIDE = 0.2 # Écart en radian orientation/déplacement à partir duquel on dérape
-CAR_DRIFT_ALIGN = 0.27 # Part de l'écart rattrapée par frame (× adhérence du terrain)
-CAR_DRIFT_TURN_FACTOR = 1.2 # La voiture tourne plus vite pendant un dérapage
-CAR_DRIFT_MIN_FRAMES = 30 # 0.5 Vu que 60FPS  
-CAR_DRIFT_MAX_FRAMES = 90 # 60 FPS DONC 1.5s
+CAR_DRIFT_TURN_FACTOR = 1.5     #dérapage facilite le virage
+CAR_DRIFT_REALIGN = 0.02        #Part rattrapée par frame (ecart des 2 angles) 
+CAR_DRIFT_END = 0.05            #rad à partir duquel la voiture readhère
 
 
 # Boost
-CAR_BOOST_FACTOR = 1.3 # Multiplie la vitesse max pendant un boost
-CAR_BOOST_ACCELERATION = 0.3 # Accélération supplémentaire par frame pendant un boost
-CAR_BOOST_TILE_FRAMES = 45 # Durée du boost donné par une case boost (0,75 s)
+CAR_BOOST_FACTOR = 1.5          # Multiplie la vitesse max pendant un boost
+CAR_BOOST_ACCELERATION = 0.3    # Accélération supplémentaire par frame
+CAR_BOOST_TILE_FRAMES = 60      # Durée du boost
 
 
 class GameState:
