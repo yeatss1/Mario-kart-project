@@ -172,11 +172,24 @@ class Car:
     def build_car(self) -> pygame.Surface:
         """Dessine la voiture orientée vers la droite (angle 0)."""
         surf = pygame.Surface((CAR_LENGTH, CAR_WIDTH), pygame.SRCALPHA)
-        pygame.draw.rect(surf, self.color, (0, 0, CAR_LENGTH, CAR_WIDTH),
-                         border_radius=4)
-        # Pare-brise, pour repérer l'avant de la voiture
-        pygame.draw.rect(surf, (180, 220, 255),
-                         (CAR_LENGTH - 18, 4, 8, CAR_WIDTH - 8), border_radius=2)
+        sombre = (self.color[0] // 2, self.color[1] // 2, self.color[2] // 2)
+
+        #Carrosserie et contours
+        body = pygame.Rect(2, 3, CAR_LENGTH-4, CAR_WIDTH-6)
+        pygame.draw.rect(surf, self.color, body, border_radius=7)
+        pygame.draw.rect(surf, sombre, body, width=1, border_radius=7)
+        
+        #Bande de course
+        pygame.draw.rect(surf, (240, 240, 240), (4, CAR_WIDTH // 2 - 2, CAR_LENGTH - 8, 4))
+
+        #Phares
+        pygame.draw.rect(surf, (255, 230, 120), (CAR_LENGTH - 5, 5, 3, 4), border_radius=1)
+        pygame.draw.rect(surf, (255, 230, 120), (CAR_LENGTH - 5, CAR_WIDTH - 9, 3, 4), border_radius=1)
+
+        #Pares-brises
+        pygame.draw.rect(surf, (170, 215, 255), (CAR_LENGTH - 17, 6, 6, CAR_WIDTH - 12), border_radius=2)
+        pygame.draw.rect(surf, (90, 130, 170), (9, 7, 4, CAR_WIDTH - 14), border_radius=1)
+
         return surf
 
 
