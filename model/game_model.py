@@ -47,20 +47,22 @@ class GameModel:
         self.car = Car(7, 1, (255,0,0))
 
     def update(self) -> None:
+        """met à jour chaque voiture: effet de case, terrain, déplacement"""
         if self.state != GameState.RACING or self.circuit is None:
             return
-        
-        w, h = self.circuit.pixel_width(), self.circuit.pixel_height()
-        tile = None
-        for car in self.cars:
-            ntile = self.circuit.get_tile_at_pixel(car.x, car.y)
-            if ntile is not tile:
-                self.on_enter(car, ntile, tile)
 
-            tile = ntile
+
+        for car in self.cars:
+            tile = self.circuit.get_tile_at_pixel(car.x, car.y)
+            
+            if tile is not car.tile:
+                self.on_enter(car, tile, car.tile)
+                car.tile = tile
+
 
             if tile is None or tile.kill == 1:
                 car.respawn()
+                car.tile = None
                 continue
             
             car.set_terrain(tile)
