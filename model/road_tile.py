@@ -7,7 +7,7 @@ class RoadTile: # 32x32 px
     color = (80, 80, 90)
     facteur_max = 1     #Facteur vitesse max
     grip = 1            #Facteur adhérence
-    lim_drift = 0.3     #Charge latérale à partir de laquelle la voiture derape
+    lim_drift = 0.25     #Charge latérale à partir de laquelle la voiture derape
     slide_friction = 0.04 
     kill = 0           
     pixels = []         

@@ -20,6 +20,7 @@ class Car:
         self.y = start_row * TILE_SIZE + TILE_SIZE // 2
         self.spawnX = self.x
         self.spawnY = self.y
+        self.tile = None
         self.speed: float = 0.0
 
         self.angle: float = 0.0         #Orientation de la voiture (radians, sens trigo)
@@ -125,7 +126,7 @@ class Car:
         while gap > m.pi:
             gap -= 2*m.pi
         while gap < -m.pi:
-            gap += m.pi
+            gap += 2*m.pi
         return gap
 
     def update_drift(self) -> None:
@@ -136,12 +137,11 @@ class Car:
             lateral = abs(gap * self.speed)
             if lateral > self.lim_drift:
                 self.drift = True
-                print("\n Drift ! \n")
-        else:
-            self.move_angle = self.angle
+            else:
+                self.move_angle = self.angle
 
         if self.drift:
-            #self.move_angle += gap*CAR_DRIFT_REALIGN   #RÉALIGNEMENT PROGRESSIF
+            self.move_angle += gap*CAR_DRIFT_REALIGN   #RÉALIGNEMENT PROGRESSIF
             #self.speed *= 1-self.slide_friction     #friction du terrain
             if abs(self.angle_gap()) < CAR_DRIFT_END:
                 self.drift = False

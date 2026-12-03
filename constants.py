@@ -25,7 +25,7 @@ CAR_FULL_TURN_SPEED = 2.0 # Vitesse à partir de laquelle la voiture tourne au m
 
 # DRIFT 
 CAR_DRIFT_TURN_FACTOR = 1.5     #dérapage facilite le virage
-CAR_DRIFT_REALIGN = 0.02        #Part rattrapée par frame (ecart des 2 angles) 
+CAR_DRIFT_REALIGN = 0.08        #Part rattrapée par frame (ecart des 2 angles) 
 CAR_DRIFT_END = 0.05            #rad à partir duquel la voiture readhère
 
 
