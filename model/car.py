@@ -50,14 +50,14 @@ class Car:
             self.speed -= CAR_REVERSE_ACCELERATION
 
     def turn_left(self):
-        self.angle += CAR_TURN_ANGLE*self.grip 
+        self.angle += CAR_TURN_ANGLE*(1/self.grip)
         if self.drift : # pas le meme angle si on drift TEST
-            self.angle += 1.4*CAR_TURN_ANGLE*self.grip
+            self.angle += 1.4*CAR_TURN_ANGLE*(1/self.grip)
 
     def turn_right(self):
-        self.angle -= CAR_TURN_ANGLE*self.grip
+        self.angle -= CAR_TURN_ANGLE*(1/self.grip)
         if self.drift : # pas le meme angle si on drift
-            self.angle -= 1.4*CAR_TURN_ANGLE*self.grip
+            self.angle -= 1.4*CAR_TURN_ANGLE*(1/self.grip)
 
     def apply_air_drag(self) -> None:
         """Ralentit la voiture proportionnellement"""
