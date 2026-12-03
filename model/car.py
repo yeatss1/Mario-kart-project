@@ -12,7 +12,6 @@ from constants import (
  
 
 class Car:
-    """Voiture d'un joueur : position, vitesse, orientation, dérapage et boost."""
 
     def __init__(self, start_col: int, start_row: int, color, name: str):
         self.color = color
@@ -31,12 +30,13 @@ class Car:
         self.grip = 1         # Adhérence du terrain sous la voiture
         self.tours = 0        # Compteur de tours
         self.checkpoints = 0  # Nombre de points de passage franchis dans le tour
+        
         self.drift = False      # La voiture est-elle en train de déraper ?
         self.drift_frames = 0   # Nombre de frames depuis le début du dérapage
         self.boost_frames = 0   # Nombre de frames de boost restantes
 
     def accelerate(self) -> None:
-        """Touche avancer : accélère en marche avant, ou freine en marche arrière."""
+        """Touche avancer : accélère en marche avant/ freine en marche arrière."""
         if self.speed < 0:
             self.speed = min(0.0, self.speed + CAR_BRAKE)
         else:
@@ -49,25 +49,18 @@ class Car:
         else:
             self.speed -= CAR_REVERSE_ACCELERATION
 
-    def turn_amount(self) -> float:
-        """Angle tourné en une frame : nul à l'arrêt, maximal au-delà de CAR_FULL_TURN_SPEED,
-        négatif en marche arrière, et plus grand pendant un dérapage."""
-        ratio = max(-1.0, min(self.speed / CAR_FULL_TURN_SPEED, 1.0))
-        amount = CAR_TURN_ANGLE * ratio
-        if self.drift:
-            amount *= CAR_DRIFT_TURN_FACTOR
-        return amount
+    def turn_left(self):
+        self.angle += CAR_TURN_ANGLE*self.grip 
+        if self.drift : # pas le meme angle si on drift TEST
+            self.angle += 1.4*CAR_TURN_ANGLE*self.grip
 
-    def turn_left(self) -> None:
-        """Tourne à gauche (sens trigonométrique)."""
-        self.angle += self.turn_amount()
-
-    def turn_right(self) -> None:
-        """Tourne à droite (sens horaire)."""
-        self.angle -= self.turn_amount()
+    def turn_right(self):
+        self.angle -= CAR_TURN_ANGLE*self.grip
+        if self.drift : # pas le meme angle si on drift
+            self.angle -= 1.4*CAR_TURN_ANGLE*self.grip
 
     def apply_air_drag(self) -> None:
-        """Ralentit la voiture proportionnellement à sa vitesse (frottement de l'air)."""
+        """Ralentit la voiture proportionnellement"""
         self.speed *= 1 - CAR_AIR_DRAG
         if abs(self.speed) < CAR_STOP_SPEED:
             self.speed = 0.0
