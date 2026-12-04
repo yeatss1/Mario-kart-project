@@ -1,10 +1,9 @@
-from constants import GameState, GRID_ROWS, GRID_COLS
-from model import car
-from model.car import Car # drop_objet
+from model.car import Car
+from constants import GameState
 from model.circuit import Circuit
-from model.road_tile import RoadTile, StartTile, CPT, ObjetTile, BoostTile
-from model.levels import ringTerrain, construire_circuit, CIRCUITS
-from constants import CAR_BOOST_TILE_FRAMES
+from model.road_tile import StartTile, CPT, ObjetTile, BoostTile
+from model.levels import construire_circuit, CIRCUITS
+from constants import CAR_BOOST_TILE_FRAMES, NOMS_CIRCUITS
 import random
 
 class GameModel:
@@ -16,18 +15,25 @@ class GameModel:
         self.winner : Car | None = None # Gagnant de la course
         self.player_names = ["", ""]
         self.active_name_index = 0 # Permet de gerer la selection de nom
+        self.cp = True
 
         self.selected = 0 
         self.countdown = 0 #compte à rebours avant le départ de la course (s)
 
     def select_next(self) -> None:
+        """Défiler à droite"""
         self.selected = (self.selected + 1) % 3
 
     def select_previous(self) -> None:
+        """défiler à gauche"""
         self.selected = (self.selected - 1) % 3
 
     def load_circuit(self) -> None:
         circuit = CIRCUITS[self.selected]
+        if NOMS_CIRCUITS[self.selected] == "NASCAR":
+            self.cp = True
+        else:
+            self.cp = False
         self.circuit = construire_circuit(circuit["plan"], circuit["departs"])
         colors = [(255, 0, 0), (0, 120, 255)]
         self.cars = [
@@ -38,9 +44,10 @@ class GameModel:
         ]
         self.countdown = 3 # 3s avant le départ de la course 
 
-    # Fonction depart de la course (ici (7,1) signifie que la voiture va apparaitre à
-    # la colonne 7 ligne 1 du circuit
+
+
     def spawn_car(self) -> None:
+        """Fait apparaitre la voiture"""
         self.car = Car(7, 1, (255,0,0))
 
     def update(self) -> None:
@@ -60,6 +67,8 @@ class GameModel:
                 car.tile = tile
 
             if tile is None or tile.kill == 1:
+                if not self.cp:
+                    car.checkpoints.clear()
                 car.respawn()
                 car.tile = None
                 continue
@@ -69,12 +78,21 @@ class GameModel:
         
 
     def on_enter(self, car, new_tile, tile): 
+        """Gère les points de passage:
+            - checkpoint (sauvegarde de position ou pas selon map)
+            - Passage de tour -> verification de victoire
+            - Case de boost
+        """
         if isinstance(new_tile, CPT):
             car.checkpoints.add(new_tile.checkpoint_id)
+            if self.cp:
+                car.save_respawn()
 
         if isinstance(new_tile, StartTile) and not isinstance(tile, StartTile) and len(car.checkpoints) == 3:
             car.tours += 1
             car.checkpoints.clear()
+            if self.cp :
+                car.save_respawn()
 
             if car.tours >= self.circuit.tours:
                 self.winner = car

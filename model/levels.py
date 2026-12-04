@@ -94,10 +94,9 @@ TERRAINS = {
     "S" : StartTile,
     "B" : BoostTile,
     "O" : ObjetTile,
-    "1": CPT, # Checkpoint 1
-    "2": CPT, # Checkpoint 2
-    "3": CPT, # Checkpoint 3
-    "C": CPT_base
+    "1": CPT,
+    "2": CPT,
+    "3": CPT
     }
 
 def construire_circuit(circuit: list[str], departs) -> Circuit:
