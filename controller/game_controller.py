@@ -7,7 +7,7 @@ from constants import (
 from model.game_model import GameModel
 from view.game_view import GameView
 from controller.input_handler import InputHandler, P1_INPUTS, P2_INPUTS
-
+COUNTDOWN = pygame.USEREVENT + 1 
 
 class GameController:
 
@@ -37,12 +37,15 @@ class GameController:
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 self.quit()
-
             elif event.type == pygame.KEYDOWN:
                 self.handle_keydown(event.key)
             elif event.type == pygame.TEXTINPUT and self.model.state == GameState.NAME_CHOICE:
                 i = self.model.active_name_index
                 self.model.player_names[i] += event.text
+            elif event.type == COUNTDOWN:
+                self.model.countdown -= 1
+                if self.model.countdown < 0:                 # "GO !" has been shown for 1 s
+                    pygame.time.set_timer(COUNTDOWN, 0)    
 
     def handle_keydown(self, key: int) -> None:
         """Gère le GameState:
@@ -60,6 +63,7 @@ class GameController:
             self.handle_menu_jeu_key(key)
         elif state == GameState.RACING:
             if key == pygame.K_ESCAPE:
+                pygame.time.set_timer(COUNTDOWN, 0) # stop le countdown si on quitte la course avant le début
                 self.model.state = GameState.MENU_JEU  
         elif state == GameState.WIN:
             if key == pygame.K_RETURN:
@@ -80,10 +84,12 @@ class GameController:
         elif key in (pygame.K_LEFT, pygame.K_q): # q ou fleche de gauche
             self.model.select_previous()
         elif key == pygame.K_RETURN: # entrée
-            self.model.load_circuit()
-            self.model.state = GameState.RACING
+            self.model.load_circuit() #charge le circuit
+            self.model.state = GameState.RACING # change l'état en mode "racing"
+            pygame.time.set_timer(COUNTDOWN, 1000) #demarre le compte à rebours (1s)
         elif key == pygame.K_ESCAPE:
             self.model.state = GameState.MENU # retour au menu d'accueil
+
 
     def handle_name_key(self, key: int) -> None:
         names = self.model.player_names
@@ -103,10 +109,12 @@ class GameController:
         """Lance l'application des actions des touches"""
         if self.model.state != GameState.RACING:
             return
-        
-        for car, handler in zip(self.model.cars, self.input_handlers):
-            self.apply_input(car, handler.get_inputs())
-        self.model.update()
+
+        if self.model.countdown <= 0: # On update seulement quand la course à commencé, soit quand le countdown est INFERIEUR à 0 
+            #(important car j'avais mis égal à 0 de base mais ça marchait plus vu que le countdown continue à decrementer.
+            for car, handler in zip(self.model.cars, self.input_handlers):
+                self.apply_input(car, handler.get_inputs())
+            self.model.update()
 
 
     def apply_input(self, car, player_input) -> None:

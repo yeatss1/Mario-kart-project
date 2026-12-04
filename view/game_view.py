@@ -19,6 +19,7 @@ class GameView:
         self.circuit_previews = [
             self._build_preview(circuit["plan"]) for circuit in CIRCUITS
         ]
+        self.font_countdown = pygame.font.SysFont("Arial", 160, bold=True) # en ENORME (160) mdr
 
     def _build_preview(self, plan: list[str]) -> pygame.Surface:
         layout = pygame.Surface((len(plan[0]), len(plan))) # Crée une surface pour ecrire
@@ -115,7 +116,19 @@ class GameView:
             pygame.draw.rect(self.screen, COLOR_PANEL, fond, border_radius=6)
             self.screen.blit(text, pos)
 
+        if model.countdown > 0:
+            texte = str(model.countdown)
+        elif model.countdown == 0: # quand le countdown se termine on écrit "GO!"
+            texte = "GO !"
+        else: #si le countdown est négatif, on n'affiche rien
+            texte = None
+
+        if texte: # Si du coup il y a du texte à afficher (soit le countdown, soit "GO!") on l'affiche au centre 
+            surf = self.font_countdown.render(texte, True, COLOR_ACCENT)
+            self.screen.blit(surf, surf.get_rect(center=(WINDOW_WIDTH // 2, WINDOW_HEIGHT // 2)))
+
     def _draw_win(self, model: GameModel) -> None:
+
         cx, cy = self.screen.get_rect().center
 
         titre = self.font.render(f"Le joueur {model.winner.name} a gagné !", True, COLOR_ACCENT)

@@ -63,16 +63,12 @@ class Car:
 
         self.car_drift.blit(self.car, (marge, 0))
 
-
     def set_terrain(self, tile) -> None:
         """Récupère les proprietes du terrain sous la voiture"""
         self.facteur_max = tile.facteur_max
         self.grip = tile.grip
         self.lim_drift = tile.lim_drift
         self.slide_friction = tile.slide_friction
-
-
-
 
     def accelerate(self) -> None:
         """Touche avancer: accélère en marche avant/ freine en marche arrière
@@ -89,9 +85,6 @@ class Car:
             self.speed = max(0.0, self.speed-CAR_BRAKE * self.grip)
         else:
             self.speed -= CAR_REVERSE_ACCELERATION * self.grip
-
-
-
 
     def turn_amount(self) -> float:
         """Angle tourné en une frame: 
@@ -113,9 +106,6 @@ class Car:
     def turn_right(self) -> None:
         """Tourne à droite"""
         self.angle -= self.turn_amount()
-
-
-
 
     def apply_air_drag(self) -> None:
         """Ralentit la voiture proportionnellement à la vitesse"""
@@ -140,9 +130,6 @@ class Car:
         if self.speed > max_forward:
             self.speed = max(max_forward, self.speed * (1 - CAR_OVERSPEED_DRAG))
         self.speed = max(-CAR_MAX_REVERSE_SPEED, self.speed)
-
-
-
 
     def angle_gap(self) -> float:
         """écart entre l'orientation et la direction de deplacement (ramené entre -pi et pi)"""
@@ -169,9 +156,6 @@ class Car:
             self.speed *= 1-self.slide_friction     #friction du terrain
             if abs(self.angle_gap()) < CAR_DRIFT_END:
                 self.drift = False
-
-
-
 
     def update_position(self) -> None:
         """Applique boost, frottements, vitesse max et dérapage, puis déplace la voiture."""
@@ -219,7 +203,11 @@ class Car:
 
 
     def respawn(self) -> None:
-        """Remet la voiture à son point de départ, à l'arrêt, sans dérapage ni boost."""
+        """Remet la voiture à son point de départ, à l'arrêt, sans dérapage ni boost.
+        
+        IMPORTANT : Nous avons décidé de ne pas remettre la voiture à son dernier point 
+        de passage comme proposé dans l'énnoncé car l'on trouvait ça moins "marrant" et peu pertinant,
+        vu la taille des circuits. De plus pour la map "RAGE" ça devient beaucoup moins interessant."""
         self.x, self.y = self.spawnX, self.spawnY
         self.speed = 0.0
         self.angle = 0.0
