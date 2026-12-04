@@ -2,7 +2,7 @@ import pygame
 from constants import (
     WINDOW_WIDTH, WINDOW_HEIGHT, TILE_SIZE,
     COLOR_BG, COLOR_TEXT, COLOR_ACCENT, COLOR_PANEL, COLOR_PANEL_BORDER,
-    GameState
+    GameState, NOMS_CIRCUITS
 )
 from model.game_model import GameModel
 from model.levels import CIRCUITS, TERRAINS
@@ -75,6 +75,7 @@ class GameView:
         count = len(self.circuit_previews)
         x0 = (WINDOW_WIDTH - count * btn_w - (count - 1) * gap) // 2
 
+
         for i, preview in enumerate(self.circuit_previews):
             selected = (i == model.selected)
             rect = pygame.Rect(x0 + i * (btn_w + gap), 0, btn_w, btn_h)
@@ -87,7 +88,7 @@ class GameView:
                              rect, 4 if selected else 2)
 
             text_surf = self.font.render(
-                f"CIRCUIT {i + 1}", True, COLOR_ACCENT if selected else COLOR_TEXT)
+                NOMS_CIRCUITS[i], True, COLOR_ACCENT if selected else COLOR_TEXT)
             text_rect = text_surf.get_rect(center=rect.center)
             pygame.draw.rect(self.screen, COLOR_PANEL, text_rect.inflate(16, 6), border_radius=6)
             self.screen.blit(text_surf, text_rect)

@@ -61,11 +61,13 @@ controller/
     input_handler.py        Correspondance entre touches du clavier et actions
 ```
 
-## Répartition du travail et planning
-
-*À compléter*
 
 
 ## Utilisation des outils d'IA
 
-*à compléter*
+- Explication globale de pré-lecture pour la prise en main du code
+- Plan d'amélioration/correction depuis commit: "5f8dc34" (début) et "3fe4ca6" (finalisation)
+
+- Code "corrigé" de 'car.py' (commit: "1a6fe2a")
+- Elaboration de la mécanique du drift (code developpé à la main) + débogage (remplace les modifs LLM du commit: "1a6fe2a")
+- Design block RallyTile
