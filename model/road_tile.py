@@ -149,6 +149,10 @@ class StartTile(RoadTile):
     ]
 
 class CPT(RoadTile): #Checkpoint Tile 
+    
+    def __init__(self, col: int, row: int, checkpoint_id: int):
+        super().__init__(col, row) # Recupere les atributs de la classe roadtile
+        self.checkpoint_id = checkpoint_id
 
     color = (255,182,193) # Rose clair 
     taille_pixel = 8

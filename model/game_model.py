@@ -1,4 +1,5 @@
 from constants import GameState, GRID_ROWS, GRID_COLS
+from model import car
 from model.car import Car # drop_objet
 from model.circuit import Circuit
 from model.road_tile import RoadTile, StartTile, CPT, ObjetTile, BoostTile
@@ -73,21 +74,20 @@ class GameModel:
 
 
     def on_enter(self, car, new_tile, tile): 
-        if isinstance(new_tile, CPT) and not isinstance(tile, CPT): # à verifier prcq mon pc avait des ptits lag avec cette methode 
-            car.checkpoints+=1 
-            #print(f"Voiture {car.color} a passer un CP ! Total CP : {car.checkpoints}")
+        if isinstance(new_tile, CPT):
+            car.checkpoints.add(new_tile.checkpoint_id)
 
-        if isinstance(new_tile, StartTile) and not isinstance(tile, StartTile) and ((car.checkpoints%3 == 0)&(car.checkpoints != 0)):
+        if isinstance(new_tile, StartTile) and not isinstance(tile, StartTile) and len(car.checkpoints) == 3:
             car.tours += 1
-            car.checkpoints = 0 # Pour empecher que l'on fasse un tour puis des aller retour sur la ligne d'arrivé 
-            #print(f"Voiture {car.color} a fait un tour ! Total tours : {car.tours}")
+            car.checkpoints.clear()
+
             if car.tours >= self.circuit.tours:
                 self.winner = car
                 self.state = GameState.WIN
-                return # On finit l'update direct
 
-        if isinstance(new_tile, BoostTile):
-            car.start_boost(CAR_BOOST_TILE_FRAMES)
+                if isinstance(new_tile, BoostTile):
+                    car.start_boost(CAR_BOOST_TILE_FRAMES)
+        return # On finit direct
 
         # if isinstance(new_tile, ObjetTile) and not isinstance(tile, ObjetTile) and car.objet is None:
         #     car.objet = drop_objet()

@@ -29,7 +29,7 @@ class Car:
 
         self.boost_frames = 0   #Nb frames de boost restantes
         self.tours = 0          #Compteur de tours
-        self.checkpoints = 0    #Nombre de points de passage franchis dans le tour
+        self.checkpoints: set[int] = set()  # Set conservant chaque valeur de checkpoint (1 seul possible par tour)
 
         #Propriétés du terrain sur la voiture (maj dans set_terrain)
         self.facteur_max = 1    #Facteur de vitesse max du terrain sous la voiture
@@ -226,4 +226,4 @@ class Car:
         self.move_angle = 0.0
         self.drift = False
         self.boost_frames = 0
-        self.checkpoints = 0 
+        self.checkpoints.clear()
