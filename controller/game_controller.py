@@ -21,6 +21,7 @@ class GameController:
         self.running = True
 
     def run(self) -> None:
+        """Execute chaque frames en gérant chaques evennements clavier"""
         while self.running:
             self.handle_events()
             self.update()
@@ -28,6 +29,11 @@ class GameController:
             self.clock.tick(FPS)
 
     def handle_events(self) -> None:
+        """Determine la catégorie de l'évennement clavier:
+            - Quitter
+            - Choix des noms
+            - Touche autre (en jeu, menus)
+            """
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 self.quit()
@@ -39,6 +45,13 @@ class GameController:
                 self.model.player_names[i] += event.text
 
     def handle_keydown(self, key: int) -> None:
+        """Gère le GameState:
+            - MENU = Menu principal
+            - NAME_CHOICE = Choix pseudos
+            - MENU_JEU = Choix circuit
+            - RACING = En jeu
+            - WIN = Fin du jeu
+        """
         state = self.model.state
 
         if state == GameState.MENU:
@@ -62,12 +75,12 @@ class GameController:
             self.quit()
 
     def handle_menu_jeu_key(self, key:int):
-        if key in (pygame.K_RIGHT, pygame.K_d): # d ou fleche de droite
+        if key in (pygame.K_RIGHT, pygame.K_d): # d ou fleche de droite -> choix terrain
             self.model.select_next()
         elif key in (pygame.K_LEFT, pygame.K_q): # q ou fleche de gauche
             self.model.select_previous()
         elif key == pygame.K_RETURN: # entrée
-            self.model.load_circuit() # ! NV EDIT LOAD CIRCUIT A LA PLACE CIRCUIT CONSTRUCT
+            self.model.load_circuit()
             self.model.state = GameState.RACING
         elif key == pygame.K_ESCAPE:
             self.model.state = GameState.MENU # retour au menu d'accueil
@@ -87,18 +100,17 @@ class GameController:
             self.model.state = GameState.MENU
 
     def update(self) -> None:
+        """Lance l'application des actions des touches"""
         if self.model.state != GameState.RACING:
             return
-
-        # p1_input = self.input_handler.get_inputs()
-        # car = self.model.car
-        # self.apply_input(car, p1_input)
-        # self.model.update()
+        
         for car, handler in zip(self.model.cars, self.input_handlers):
             self.apply_input(car, handler.get_inputs())
         self.model.update()
 
+
     def apply_input(self, car, player_input) -> None:
+        """Applique les actions des touche en jeu"""
         # IN GAME INPUTS ////////////////////////////////////////////////
         if player_input['accelerate']:
             car.accelerate()
@@ -108,10 +120,6 @@ class GameController:
             car.turn_left()
         if player_input['turn_right']:
             car.turn_right()
-        # if player_input['drift']:
-        #     car.derapage(player_input['drift'])
-        # if player_input['echap']:
-        #     pygame.quit() 
 
     def render(self) -> None:
         self.view.draw(self.model)
