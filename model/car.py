@@ -201,3 +201,4 @@ class Car:
         self.move_angle = 0.0
         self.drift = False
         self.boost_frames = 0
+        self.checkpoints = 0 
