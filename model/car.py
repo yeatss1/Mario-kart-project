@@ -18,8 +18,12 @@ class Car:
         self.name = name
         self.x = start_col * TILE_SIZE + TILE_SIZE // 2
         self.y = start_row * TILE_SIZE + TILE_SIZE // 2
+
         self.spawnX = self.x
         self.spawnY = self.y
+        self.respawnX, self.respawnY = self.x, self.y
+        self.respawn_angle = 0.0
+
         self.tile = None
         self.speed: float = 0.0
 
@@ -218,12 +222,17 @@ class Car:
         return surf
 
 
+    def save_respawn(self) -> None:
+        """Memorise position de respawn"""
+        self.respawnX, self.respawnY = self.x, self.y
+        self.respawn_angle = self.angle
+
     def respawn(self) -> None:
-        """Remet la voiture à son point de départ, à l'arrêt, sans dérapage ni boost."""
-        self.x, self.y = self.spawnX, self.spawnY
+        """Remet la voiture au dernier checkpoint si la map est "NASCAR", point de départ sinon, à l'arrêt, sans dérapage ni boost."""
+        self.x, self.y = self.respawnX, self.respawnY
+        self.angle = self.respawn_angle
+        self.move_angle = self.respawn_angle
+
         self.speed = 0.0
-        self.angle = 0.0
-        self.move_angle = 0.0
         self.drift = False
         self.boost_frames = 0
-        self.checkpoints.clear()

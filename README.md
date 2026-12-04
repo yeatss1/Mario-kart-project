@@ -42,6 +42,10 @@ python main.py
 | Tourner à gauche | Q ou ← |
 | Tourner à droite | D ou → |
 
+## Choix de gameplay
+
+Uniquement la map "NASCAR" permet de respawn au checkpoint, les autres respawn au point de départ (plus fun), la lave remplace le vide (mêmes fonctionnalités)
+
 ## Structure du projet
 
 Le code suit l'architecture MVC (Modèle / Vue / Contrôleur).

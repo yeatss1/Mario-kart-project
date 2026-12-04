@@ -4,7 +4,7 @@ from model.car import Car # drop_objet
 from model.circuit import Circuit
 from model.road_tile import RoadTile, StartTile, CPT, ObjetTile, BoostTile
 from model.levels import ringTerrain, construire_circuit, CIRCUITS
-from constants import CAR_BOOST_TILE_FRAMES
+from constants import CAR_BOOST_TILE_FRAMES, NOMS_CIRCUITS
 import random
 
 class GameModel:
@@ -16,6 +16,7 @@ class GameModel:
         self.winner : Car | None = None # Gagnant de la course
         self.player_names = ["", ""]
         self.active_name_index = 0 # Permet de gerer la selection de nom
+        self.cp = True
 
         self.selected = 0 
 
@@ -27,6 +28,10 @@ class GameModel:
 
     def load_circuit(self) -> None:
         circuit = CIRCUITS[self.selected]
+        if NOMS_CIRCUITS[self.selected] == "NASCAR":
+            self.cp = True
+        else:
+            self.cp = False
         self.circuit = construire_circuit(circuit["plan"], circuit["departs"])
         colors = [(255, 0, 0), (0, 120, 255)]
         self.cars = [
@@ -62,6 +67,8 @@ class GameModel:
 
 
             if tile is None or tile.kill == 1:
+                if not self.cp:
+                    car.checkpoints.clear()
                 car.respawn()
                 car.tile = None
                 continue
@@ -76,10 +83,14 @@ class GameModel:
     def on_enter(self, car, new_tile, tile): 
         if isinstance(new_tile, CPT):
             car.checkpoints.add(new_tile.checkpoint_id)
+            if self.cp:
+                car.save_respawn()
 
         if isinstance(new_tile, StartTile) and not isinstance(tile, StartTile) and len(car.checkpoints) == 3:
             car.tours += 1
             car.checkpoints.clear()
+            if self.cp :
+                car.save_respawn()
 
             if car.tours >= self.circuit.tours:
                 self.winner = car
