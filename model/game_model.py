@@ -85,8 +85,9 @@ class GameModel:
                 self.winner = car
                 self.state = GameState.WIN
 
-                if isinstance(new_tile, BoostTile):
-                    car.start_boost(CAR_BOOST_TILE_FRAMES)
+        if isinstance(new_tile, BoostTile):
+            car.start_boost(CAR_BOOST_TILE_FRAMES)
+        
         return # On finit direct
 
         # if isinstance(new_tile, ObjetTile) and not isinstance(tile, ObjetTile) and car.objet is None:
