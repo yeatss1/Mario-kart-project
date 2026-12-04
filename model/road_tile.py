@@ -199,6 +199,8 @@ class ObjetTile(RoadTile):
     color = (57, 255, 20) # Vert electrique pour les blocs d'objet. Si on se chauffe on fait jaune puis point d'interrogation
     objet = True 
 
+class CPT_base(RoadTile): # UNIQUEMENT pour facilement utiliser le constructeur
+    color = (254,182,193) # Rose clair -1
 # class BananaTile(RoadTile): à mediter sur comment implementer cet item 
 
 #     color = (255, 255, 50) # Jaune façon faut que je reverifie
