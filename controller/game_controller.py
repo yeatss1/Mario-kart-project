@@ -1,5 +1,3 @@
-from tkinter.font import names
-
 import pygame
 import sys
 from constants import (
@@ -7,15 +5,14 @@ from constants import (
     GameState
 )
 from model.game_model import GameModel
-from model.road_tile import StartTile
 from view.game_view import GameView
 from controller.input_handler import InputHandler, P1_INPUTS, P2_INPUTS
 
 
 class GameController:
 
-    #initialisation du jeu en ouvrant la fenetre, le temps, le model ect
     def __init__(self):
+        """initialisation du jeu en ouvrant la fenetre, le temps, le model ect"""
         self.screen = pygame.display.set_mode((WINDOW_WIDTH, WINDOW_HEIGHT))
         self.clock = pygame.time.Clock()
         self.model = GameModel()

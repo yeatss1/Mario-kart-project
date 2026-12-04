@@ -7,8 +7,8 @@ GRID_COLS = 32
 GRID_ROWS = 24
 
 CAR_ACCELERATION = 0.2
-CAR_BRAKE = 0.3
-CAR_REVERSE_ACCELERATION = 0.05
+CAR_BRAKE = 0.1
+CAR_REVERSE_ACCELERATION = 0.1
 
 CAR_AIR_DRAG = 0.017     #Frottement de l'air - fraction de vitesse perdue par frame
 CAR_STOP_SPEED = 0.03   #En dessous de cette vitesse -> Voiture arrétée
