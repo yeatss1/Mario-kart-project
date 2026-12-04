@@ -54,14 +54,32 @@ model/
     car.py                  Voiture: position, vitesse, angle, sprite
     circuit.py              Circuit: grille de cases et accès par case ou par pixel
     road_tile.py            Case de route
+    levels.py               Constructeur de terrain
 view/
     game_view.py            Affichage du menu et de la course avec pygame
 controller/
     game_controller.py      Boucle de jeu, gestion des événements et des états
     input_handler.py        Correspondance entre touches du clavier et actions
+tools/
+    map-maker.py            Utilitaire de construction graphique pour les terrains
 ```
 
+### Exemple de conception : Choix du pseudo
 
+Pour illustrer comment nous avons implémenté les fonctionnalités les plus lourdes, voici un graphique type de conception. Ces graphiques permettent de décrire les fonctions ajoutées tout en gardant une trace des fichiers modifiés.
+
+Le schéma ci-dessous présente les fichiers et les fonctions qui interviennent à chaque étape. Une étoile (`*`) correspond à une nouvelle méthode, à une nouvelle fonction ou à un nouvel attribut.
+
+![Schéma de conception du choix du pseudo](docs/choix-du-pseudo.jpeg)
+
+### Utilisation de l'utilitaire de terrain
+Pour construire plus facilement des terrains, nous avons créé un utilitaire qui permet de convertir une image « pixel art » au format 32 × 24 (soit le format du terrain) en une chaîne de lettres utilisable. Même s’il est très utile, il présente pour l’instant deux problèmes principaux :
+
+- Il ne prend en compte que les couleurs exactes des cases.
+- Il ne permet pas de créer les checkpoints dans l’ordre.
+
+Utilisation : `python -m tools.map-maker circuit.png`   (IN MAIN)
+Placement des images : tools/maps
 
 ## Utilisation des outils d'IA
 
