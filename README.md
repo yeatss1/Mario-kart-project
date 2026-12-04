@@ -42,6 +42,10 @@ python main.py
 | Tourner à gauche | Q ou ← |
 | Tourner à droite | D ou → |
 
+## Regles du jeu 
+
+3 tours, passer les 3 points de passage avant la ligne d'arrivée
+
 ## Choix de gameplay
 
 Uniquement la map "NASCAR" permet de respawn au checkpoint, les autres respawn au point de départ (plus fun), la lave remplace le vide (mêmes fonctionnalités)
