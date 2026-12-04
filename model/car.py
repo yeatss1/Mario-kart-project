@@ -39,6 +39,30 @@ class Car:
 
         self.car = self.build_car()
 
+        # Setup du drif
+        self.car_drift = self.car.copy()
+        marge = 8
+        self.car_drift = pygame.Surface(
+            (CAR_LENGTH + 2 * marge, CAR_WIDTH), pygame.SRCALPHA
+        )
+
+        for y, sens in [(6, -1), (CAR_WIDTH - 7, 1)]:
+            # Flamme bleue
+            pygame.draw.polygon(self.car_drift, (50, 150, 255), [
+                (marge + 4, y - 3),
+                (0, y + sens * 4),
+                (marge + 4, y + 3),
+            ])
+
+            # Coeur clair
+            pygame.draw.polygon(self.car_drift, (195, 245, 255), [
+                (marge + 4, y - 2),
+                (marge - 3, y + sens * 2),
+                (marge + 4, y + 2),
+            ])
+
+        self.car_drift.blit(self.car, (marge, 0))
+
 
     def set_terrain(self, tile) -> None:
         """Récupère les proprietes du terrain sous la voiture"""
@@ -162,7 +186,8 @@ class Car:
 
     def get_rotated_car(self) -> tuple[pygame.Surface, pygame.Rect]:
             """Renvoie le sprite tourné selon l'orientation et son rectangle centré sur la voiture."""
-            rotated = pygame.transform.rotate(self.car, m.degrees(self.angle))
+            sprite = self.car_drift if self.drift else self.car
+            rotated = pygame.transform.rotate(sprite, m.degrees(self.angle))
             rect = rotated.get_rect(center=(int(self.x), int(self.y)))
             return rotated, rect
 

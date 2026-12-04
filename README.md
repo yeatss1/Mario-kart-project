@@ -65,9 +65,11 @@ controller/
 
 ## Utilisation des outils d'IA
 
-- Explication globale de pré-lecture pour la prise en main du code
-- Plan d'amélioration/correction depuis commit: "5f8dc34" (début) et "3fe4ca6" (finalisation)
-
-- Code "corrigé" de 'car.py' (commit: "1a6fe2a")
-- Elaboration de la mécanique du drift (code developpé à la main) + débogage (remplace les modifs LLM du commit: "1a6fe2a")
-- Design block RallyTile
+- Explication globale de prélecture pour la prise en main du code
+- Plan d'amélioration/correction
+- Code "corrigé" de `car.py` (commit : `1a6fe2a`)
+- Élaboration de la mécanique du drift (code développé à la main) + débogage (remplace les modifs LLM du commit `1a6fe2a`)
+- Design du bloc `RallyTile`
+- Débogage/amélioration de blocs de code dans l'intégralité du projet
+- Aide au développement de l'outil de lecture de pixel art
+- Conception d'interface & effet visuel de dérapage
