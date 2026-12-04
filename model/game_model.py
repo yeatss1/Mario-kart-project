@@ -1,9 +1,8 @@
-from constants import GameState, GRID_ROWS, GRID_COLS
-from model import car
-from model.car import Car # drop_objet
+from model.car import Car
+from constants import GameState
 from model.circuit import Circuit
-from model.road_tile import RoadTile, StartTile, CPT, ObjetTile, BoostTile
-from model.levels import ringTerrain, construire_circuit, CIRCUITS
+from model.road_tile import StartTile, CPT, ObjetTile, BoostTile
+from model.levels import construire_circuit, CIRCUITS
 from constants import CAR_BOOST_TILE_FRAMES, NOMS_CIRCUITS
 import random
 
@@ -21,9 +20,11 @@ class GameModel:
         self.selected = 0 
 
     def select_next(self) -> None:
+        """Défiler à droite"""
         self.selected = (self.selected + 1) % 3
 
     def select_previous(self) -> None:
+        """défiler à gauche"""
         self.selected = (self.selected - 1) % 3
 
     def load_circuit(self) -> None:
@@ -41,15 +42,10 @@ class GameModel:
             )
         ]
 
-    # def load_circuit_construct(self) -> None:
-    #     self.circuit = construire_circuit(CIRCUITS[self.selected])
-    #     self.cars = [Car(col, row, color)
-    #         for (col, row), color in zip(self.circuit.starts, [(255, 0, 0), (0, 120, 255)])]
-    #     self.spawn_car()
 
-    # Fonction depart de la course (ici (7,1) signifie que la voiture va apparaitre en
-    # colonne 7 ligne 1 du circuit
+
     def spawn_car(self) -> None:
+        """Fait apparaitre la voiture"""
         self.car = Car(7, 1, (255,0,0))
 
     def update(self) -> None:
@@ -81,6 +77,11 @@ class GameModel:
 
 
     def on_enter(self, car, new_tile, tile): 
+        """Gère les points de passage:
+            - checkpoint (sauvegarde de position ou pas selon map)
+            - Passage de tour -> verification de victoire
+            - Case de boost
+        """
         if isinstance(new_tile, CPT):
             car.checkpoints.add(new_tile.checkpoint_id)
             if self.cp:

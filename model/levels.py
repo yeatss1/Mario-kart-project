@@ -96,8 +96,7 @@ TERRAINS = {
     "O" : ObjetTile,
     "1": CPT,
     "2": CPT,
-    "3": CPT,
-    "C": CPT_base
+    "3": CPT
     }
 
 def construire_circuit(circuit: list[str], departs) -> Circuit:

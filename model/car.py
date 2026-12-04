@@ -43,8 +43,7 @@ class Car:
 
         self.car = self.build_car()
 
-        # Setup du drif
-        self.car_drift = self.car.copy()
+        #Trainée du drif
         marge = 8
         self.car_drift = pygame.Surface(
             (CAR_LENGTH + 2 * marge, CAR_WIDTH), pygame.SRCALPHA

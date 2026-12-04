@@ -3,7 +3,7 @@ from constants import TILE_SIZE
 
 
 class RoadTile: # 32x32 px 
-    """"""
+    """Classe principale, block route"""
     color = (80, 80, 90)
     facteur_max = 1     #Facteur vitesse max
     grip = 1            #Facteur adhérence
@@ -25,7 +25,6 @@ class RoadTile: # 32x32 px
             return self.sprite
         surface = pygame.Surface((tile_size, tile_size))
         surface.fill(self.color)
-        #pygame.draw.rect(surface, (60, 60, 70), surface.get_rect(), 1) Removed tile grid
         for x,y, couleur in self.pixels:
             surface.fill(couleur, (x,y,self.taille_pixel,self.taille_pixel)) # va remplir les pixels (taille_pixel x taille_pixel) x,y de la couleur (on va embellir les tiles :p )
             # de base j'avais mis 3 partout, mais pour faire le damier pour le départ c'est pas pair donc pas pratique.
@@ -70,7 +69,10 @@ class DirtTile(RoadTile):
 
 
 class RallyTile(RoadTile):
-    """Piste de rally sableuse"""
+    """Block style piste de rally sableuse:
+        - Dérapage presque constant, 
+        - Grip correct pour simuler le comportement d'une voiture de rally 
+        - Peu de friction"""
     color = (196, 160, 105) #Sableux
     facteur_max = 0.9
     grip = 0.8
@@ -121,7 +123,7 @@ class IceTile(RoadTile):
               ]
 
 class LavaTile(RoadTile):
-
+    """Remplace block de vide"""
     color = (228, 34, 23)
     kill = 1
     taille_pixel = 4
@@ -169,7 +171,7 @@ class BoostTile(RoadTile):
 
     color = (204,163,255) # Violet
     taille_pixel = 4
-    pixels = [(12, 4, (255,255,255)),  # On dessine un + (on dirait le drapeau Suisse mdr)
+    pixels = [(12, 4, (255,255,255)),  # On dessine un + 
               (16, 4, (255,255,255)),
               (12, 8, (255,255,255)),  
               (16, 8, (255,255,255)),
