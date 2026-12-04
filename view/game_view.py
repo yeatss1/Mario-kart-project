@@ -20,6 +20,8 @@ class GameView:
             self._build_preview(circuit["plan"]) for circuit in CIRCUITS
         ]
 
+
+
     def _build_preview(self, plan: list[str]) -> pygame.Surface:
         layout = pygame.Surface((len(plan[0]), len(plan))) # Crée une surface pour ecrire
         for row, line in enumerate(plan):
@@ -29,6 +31,8 @@ class GameView:
         bounds = pygame.Rect((0, 0), self.PREVIEW_SIZE)
         size = layout.get_rect().fit(bounds).size
         return pygame.transform.scale(layout, size)
+
+
 
     def draw(self, model: GameModel) -> None:
         self.screen.fill(COLOR_BG)
@@ -43,6 +47,8 @@ class GameView:
         elif model.state == GameState.NAME_CHOICE:
             self._draw_name_choice(model)
         pygame.display.flip()
+
+
 
     def _draw_menu(self, model: GameModel) -> None:
         cx = WINDOW_WIDTH // 2
@@ -62,6 +68,8 @@ class GameView:
             text_surf = self.font.render(
                 label, True, COLOR_ACCENT if i == 0 else COLOR_TEXT)
             self.screen.blit(text_surf, text_surf.get_rect(center=rect.center))
+
+
 
     def _draw_menu_jeu(self, model : GameModel):
         cx = WINDOW_WIDTH // 2
@@ -93,6 +101,8 @@ class GameView:
             pygame.draw.rect(self.screen, COLOR_PANEL, text_rect.inflate(16, 6), border_radius=6)
             self.screen.blit(text_surf, text_rect)
 
+
+
     def _draw_racing(self, model: GameModel) -> None:
         
         if model.circuit is None or model.cars is None:
@@ -109,8 +119,8 @@ class GameView:
             self.screen.blit(surf, rect)
 
         for i, car in enumerate(model.cars):
-            text = self.font.render(f"{car.name} : Tour {car.tours}/{3}", True, car.color)
-            pos = (820, 30*i)
+            text = self.font.render(f"{car.name} : Tour {car.tours}/{model.circuit.tours}  CP {len(car.checkpoints)}/3", True, car.color)
+            pos = (700, 30*i)
             fond = text.get_rect(topleft=pos).inflate(16, 8)
             pygame.draw.rect(self.screen, COLOR_PANEL, fond, border_radius=6)
             self.screen.blit(text, pos)
