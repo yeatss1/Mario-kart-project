@@ -94,6 +94,7 @@ TERRAINS = {
     "S" : StartTile,
     "B" : BoostTile,
     "O" : ObjetTile,
+    "C" : CPT_base,
     "1": CPT,
     "2": CPT,
     "3": CPT
